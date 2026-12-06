@@ -1,17 +1,111 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="zh-CN">
-    <head>
-        <meta charset="UTF-8" />
-        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-        <meta
-            name="description"
-            content="福建五兵 HEMA 历史剑术俱乐部提供汉服文化体验与 HEMA 历史欧洲武术训练。"
-        />
-        <title>福建五兵 HEMA 历史剑术俱乐部 | Five Weapons Militia Barrack</title>
-        <link rel="icon" href="/FiveWeaponsHomepage/favicon.jpg" />
-    </head>
-    <body>
-        <div id="app"></div>
-        <script type="module" src="/src/main.ts"></script>
-    </body>
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>福建五兵 · FIVE WEAPONS | 福州 HEMA 历史欧洲武术 & 汉服兵击文化</title>
+  <meta name="description" content="福建五兵（Five Weapons Militia Barrack）福州 HEMA 历史欧洲武术俱乐部，专注黑虎迅捷剑、意大利迅捷剑、意大利长剑教学对练及汉服古装兵击文化。" />
+  <link rel="stylesheet" href="/src/styles/base.css" />
+  <link rel="stylesheet" href="/src/styles/home.css" />
+  <link rel="stylesheet" href="/src/styles/culture.css" />
+  <link rel="stylesheet" href="/src/styles/equipment.css" />
+  <link rel="stylesheet" href="/src/styles/gallery.css" />
+  <link rel="stylesheet" href="/src/styles/overlays.css" />
+  <link rel="stylesheet" href="/src/styles/responsive.css" />
+</head>
+<body>
+
+  <!-- 白光剑气斜斩开场帷幕 -->
+  <div id="intro-curtain">
+    <div class="curtain-piece curtain-top">
+      <div class="intro-emblem">
+        <div class="intro-diamond"><span>闽</span></div>
+        <div class="intro-title-cn">福建五兵</div>
+        <div class="intro-title-en">FIVE WEAPONS MILITIA BARRACK</div>
+      </div>
+    </div>
+    <div class="curtain-piece curtain-bottom">
+      <div class="intro-emblem">
+        <div class="intro-diamond"><span>闽</span></div>
+        <div class="intro-title-cn">福建五兵</div>
+        <div class="intro-title-en">FIVE WEAPONS MILITIA BARRACK</div>
+      </div>
+    </div>
+    <div class="intro-flash"></div>
+    <canvas id="intro-canvas"></canvas>
+  </div>
+
+  <button id="replay-slash-btn" title="重播开场白光剑气特效">⚔️ 重播斩屏</button>
+
+  <div id="scroll-progress"></div>
+  <canvas id="fx-canvas"></canvas>
+
+  <!-- 顶部导航栏：[主页 | 五兵文化 | 装备介绍 | 日常活动] -->
+  <header class="navbar">
+    <div class="container nav-inner">
+      <div class="brand" data-page="home">
+        <div class="brand-logo-wrap">
+          <img src="assets/logo-mark.png" alt="福建五兵 Logo" class="brand-logo" data-image-fallback="logo.png" data-brand-fallback />
+        </div>
+        <div>
+          <div class="brand-text-cn">福建五兵</div>
+          <div class="brand-text-en">FIVE WEAPONS MILITIA BARRACK</div>
+        </div>
+      </div>
+
+      <nav class="nav-tabs" id="navTabs">
+        <button class="nav-tab active" data-page="home">主页</button>
+        <button class="nav-tab" data-page="culture">五兵文化</button>
+        <button class="nav-tab" data-page="equipment">装备介绍</button>
+        <button class="nav-tab" data-page="gallery">日常活动</button>
+      </nav>
+
+      <button class="mobile-menu-btn" aria-label="展开菜单">☰</button>
+    </div>
+  </header>
+
+  <div class="pages-wrapper">
+
+    <!-- =========================================================
+         页签 1：主页 (HOME)
+    ========================================================= -->
+    <!-- page:home -->
+
+    <!-- =========================================================
+         页签 2：五兵文化 (CULTURE · 专注汉服与传统武备活动)
+    ========================================================= -->
+    <!-- page:culture -->
+
+    <!-- =========================================================
+         页签 3：装备介绍 (EQUIPMENT)
+    ========================================================= -->
+    <!-- page:equipment -->
+
+    <!-- =========================================================
+         页签 4：日常活动 (GALLERY · 馆内风采与汉服活动双分区分页图集)
+    ========================================================= -->
+    <!-- page:gallery -->
+
+  </div>
+
+  <footer class="fade-module">
+    <div class="container">
+      <p style="font-family:var(--font-serif);font-size:17px;color:#e0e0ea;letter-spacing:3px;margin-bottom:8px;">
+        福建五兵 · FIVE WEAPONS MILITIA BARRACK
+      </p>
+      <p>© <span id="year"></span> 福建五兵 HEMA 俱乐部 · 福建省福州市金山浦上工业B区47号楼 · QQ群：644071300</p>
+    </div>
+  </footer>
+
+  <!-- 全屏照片灯箱 -->
+  <div id="lightbox">
+    <button id="lightbox-close" aria-label="关闭">×</button>
+    <img id="lightbox-img" src="" alt="" />
+    <div id="lightbox-caption"></div>
+  </div>
+
+  <div class="toast" id="toast">已复制 QQ 群号：644071300</div>
+
+  <script type="module" src="/src/main.js"></script>
+</body>
 </html>

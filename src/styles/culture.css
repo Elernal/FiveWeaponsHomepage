@@ -1,0 +1,428 @@
+/* =========================================
+   页签 2：五兵文化（汉服与传统武备活动）
+========================================= */
+.culture-layout {
+    display: grid;
+    grid-template-columns: 1fr 1.38fr;
+    gap: 36px;
+    align-items: center;
+}
+
+.culture-story {
+    background: linear-gradient(145deg, #171720, #101016);
+    border: 1px solid rgba(229, 190, 83, 0.25);
+    border-left: 4px solid var(--gold-accent);
+    padding: 36px;
+    position: relative;
+    box-shadow: 0 18px 50px rgba(0, 0, 0, 0.45);
+}
+
+.seal-stamp {
+    position: absolute;
+    top: 24px;
+    right: 24px;
+    width: 48px;
+    height: 48px;
+    border: 2px solid var(--red-bright);
+    color: var(--red-bright);
+    font-family: var(--font-serif);
+    font-weight: 900;
+    font-size: 17px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    line-height: 1.05;
+    text-align: center;
+    box-shadow: 0 0 16px rgba(217, 35, 35, 0.35);
+    transform: rotate(-6deg);
+}
+
+.culture-story h3 {
+    font-family: var(--font-serif);
+    font-size: 27px;
+    color: var(--gold-accent);
+    margin-bottom: 14px;
+    padding-right: 60px;
+}
+
+.culture-story p {
+    color: #d2d2de;
+    margin-bottom: 14px;
+    font-size: 15px;
+}
+
+.culture-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 20px;
+}
+
+.culture-tag {
+    font-size: 12px;
+    padding: 5px 13px;
+    border: 1px solid var(--gold-dim);
+    color: var(--gold-accent);
+    background: rgba(229, 190, 83, 0.08);
+}
+
+.culture-card-index {
+    display: inline-block;
+    font-size: 11px;
+    letter-spacing: 3px;
+    color: var(--gold-accent);
+    margin-bottom: 8px;
+}
+
+/* 第一区：代表竖卡 */
+.hanfu-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 18px;
+}
+
+.hanfu-card {
+    position: relative;
+    aspect-ratio: 3 / 4;
+    background: #171720;
+    border: 1px solid var(--border-color);
+    overflow: hidden;
+    cursor: zoom-in;
+}
+
+.hanfu-card:hover {
+    border-color: var(--gold-accent);
+    box-shadow: 0 16px 38px rgba(0, 0, 0, 0.6), 0 0 22px rgba(229, 190, 83, 0.22);
+}
+
+.hanfu-card img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center top;
+    transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.hanfu-card:hover img {
+    transform: scale(1.08);
+}
+
+.hanfu-overlay {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(180deg, rgba(0, 0, 0, 0.06) 35%, rgba(8, 8, 12, 0.94) 100%);
+    padding: 16px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    z-index: 2;
+}
+
+.vertical-tag {
+    align-self: flex-end;
+    writing-mode: vertical-rl;
+    font-family: var(--font-serif);
+    font-size: 14px;
+    letter-spacing: 5px;
+    color: var(--gold-accent);
+    background: rgba(9, 9, 12, 0.78);
+    padding: 10px 6px;
+    border: 1px solid rgba(229, 190, 83, 0.55);
+}
+
+.hanfu-info h4 {
+    font-family: var(--font-serif);
+    font-size: 18px;
+    margin-bottom: 4px;
+}
+
+.hanfu-info p {
+    font-size: 13px;
+    color: #c7c7d4;
+}
+
+/* 第二区：军阵巡游大画幅双栏 */
+.culture-march-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 24px;
+}
+
+.culture-march-card {
+    background: linear-gradient(160deg, #16161f, #101016);
+    border: 1px solid var(--border-color);
+    overflow: hidden;
+    cursor: zoom-in;
+    transition: border-color 0.3s ease, box-shadow 0.3s ease, transform 0.3s ease;
+}
+
+.culture-march-card:hover {
+    border-color: var(--gold-accent);
+    box-shadow: 0 18px 42px rgba(0, 0, 0, 0.55), 0 0 24px rgba(229, 190, 83, 0.16);
+}
+
+.culture-march-media {
+    aspect-ratio: 3 / 2;
+    overflow: hidden;
+    background: #0d0d13;
+}
+
+.culture-march-media img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center center;
+    transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.culture-march-card:hover .culture-march-media img {
+    transform: scale(1.06);
+}
+
+.culture-march-caption {
+    padding: 22px 24px 24px;
+    border-top: 1px solid rgba(229, 190, 83, 0.18);
+}
+
+.culture-march-caption h3 {
+    font-family: var(--font-serif);
+    font-size: 22px;
+    color: #ffffff;
+    margin-bottom: 8px;
+}
+
+.culture-march-caption p {
+    font-size: 14px;
+    color: #c7c7d4;
+}
+
+/* 第三区：制式武备图鉴（双姿对照） */
+.culture-codex-list {
+    display: flex;
+    flex-direction: column;
+    gap: 32px;
+}
+
+.culture-codex-item {
+    display: grid;
+    grid-template-columns: 0.9fr 1.38fr;
+    gap: 32px;
+    align-items: center;
+    padding: 28px;
+    background: linear-gradient(145deg, #15151e, #0e0e14);
+    border: 1px solid var(--border-color);
+    box-shadow: 0 18px 46px rgba(0, 0, 0, 0.42);
+}
+
+.culture-codex-item--reverse {
+    grid-template-columns: 1.38fr 0.9fr;
+}
+
+.culture-codex-item--reverse .culture-codex-pair {
+    order: -1;
+}
+
+.culture-codex-info h3 {
+    font-family: var(--font-serif);
+    font-size: 26px;
+    color: var(--gold-accent);
+    margin-bottom: 12px;
+}
+
+.culture-codex-info p {
+    font-size: 15px;
+    color: #d2d2de;
+    line-height: 1.75;
+}
+
+.culture-codex-pair {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 16px;
+}
+
+.culture-codex-shot {
+    position: relative;
+    aspect-ratio: 7 / 10;
+    background: #0d0d12;
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    overflow: hidden;
+    cursor: zoom-in;
+}
+
+.culture-codex-shot:hover {
+    border-color: var(--gold-accent);
+    box-shadow: 0 14px 32px rgba(0, 0, 0, 0.55);
+}
+
+.culture-codex-shot img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center top;
+    transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.culture-codex-shot:hover img {
+    transform: scale(1.04);
+}
+
+.culture-codex-shot figcaption {
+    position: absolute;
+    left: 12px;
+    bottom: 12px;
+    padding: 4px 10px;
+    font-size: 12px;
+    letter-spacing: 1.5px;
+    color: var(--gold-accent);
+    background: rgba(9, 9, 12, 0.84);
+    border: 1px solid rgba(229, 190, 83, 0.4);
+    z-index: 2;
+}
+
+/* 白底鸟铳手独立缓冲框（等高保持 2:3 与 3:2 原比例） */
+.culture-codex-pair--studio-light {
+    grid-template-columns: 0.67fr 1.5fr;
+    align-items: stretch;
+    padding: 12px;
+    background: rgba(255, 255, 255, 0.04);
+    border: 1px solid rgba(229, 190, 83, 0.22);
+}
+
+.culture-codex-pair--studio-light .culture-codex-shot {
+    background: #d8dce0;
+    border-color: rgba(255, 255, 255, 0.16);
+}
+
+.culture-codex-pair--studio-light .culture-codex-shot::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    box-shadow: inset 0 0 28px rgba(9, 9, 12, 0.24);
+    pointer-events: none;
+    z-index: 1;
+}
+
+.culture-codex-shot--stand {
+    aspect-ratio: 2 / 3;
+}
+
+.culture-codex-shot--kneel {
+    aspect-ratio: 3 / 2;
+}
+
+/* 第四区：武库整备与沙场收尾 */
+.culture-armory-grid {
+    display: grid;
+    grid-template-columns: 0.88fr 1.12fr;
+    gap: 40px;
+    align-items: center;
+    margin-bottom: 48px;
+}
+
+.culture-armory-media {
+    position: relative;
+    aspect-ratio: 3 / 4;
+    background: #12121a;
+    border: 1px solid rgba(229, 190, 83, 0.28);
+    overflow: hidden;
+    cursor: zoom-in;
+    box-shadow: 0 18px 46px rgba(0, 0, 0, 0.48);
+}
+
+.culture-armory-media img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center center;
+    transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.culture-armory-media:hover img {
+    transform: scale(1.05);
+}
+
+.culture-armory-media figcaption {
+    position: absolute;
+    left: 16px;
+    bottom: 16px;
+    padding: 6px 14px;
+    font-size: 13px;
+    letter-spacing: 2px;
+    color: var(--gold-accent);
+    background: rgba(9, 9, 12, 0.84);
+    border: 1px solid rgba(229, 190, 83, 0.45);
+    z-index: 2;
+}
+
+.culture-armory-content .section-title {
+    margin-bottom: 18px;
+}
+
+.culture-armory-content p {
+    color: #d2d2de;
+    font-size: 15px;
+    line-height: 1.8;
+    margin-bottom: 14px;
+}
+
+.culture-armory-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 14px;
+    margin-top: 24px;
+}
+
+.culture-finale {
+    position: relative;
+    aspect-ratio: 21 / 9;
+    background: #121219;
+    border: 1px solid rgba(229, 190, 83, 0.28);
+    overflow: hidden;
+    cursor: zoom-in;
+    box-shadow: 0 22px 56px rgba(0, 0, 0, 0.52);
+}
+
+.culture-finale img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center 42%;
+    transition: transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.culture-finale:hover img {
+    transform: scale(1.04);
+}
+
+.culture-finale-overlay {
+    position: absolute;
+    inset: 0;
+    padding: 28px 24px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-end;
+    text-align: center;
+    background: linear-gradient(
+        180deg,
+        rgba(9, 9, 12, 0.08) 25%,
+        rgba(9, 9, 12, 0.72) 76%,
+        rgba(9, 9, 12, 0.94) 100%
+    );
+}
+
+.culture-finale-kicker {
+    font-size: 11px;
+    letter-spacing: 4px;
+    color: var(--gold-accent);
+    margin-bottom: 8px;
+}
+
+.culture-finale-quote {
+    font-family: var(--font-serif);
+    font-size: clamp(19px, 2.5vw, 28px);
+    letter-spacing: 3px;
+    color: #f6e3a4;
+    text-shadow: 0 4px 18px rgba(0, 0, 0, 0.85);
+}

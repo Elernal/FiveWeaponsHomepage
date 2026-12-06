@@ -1,0 +1,22 @@
+/* 全屏照片灯箱 */
+#lightbox {
+  position: fixed; inset: 0; z-index: 10000;
+  background: rgba(6, 6, 10, 0.94); backdrop-filter: blur(10px);
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  padding: 24px; opacity: 0; pointer-events: none; transition: opacity 0.3s ease;
+}
+#lightbox.open { opacity: 1; pointer-events: all; }
+#lightbox img { max-width: 92vw; max-height: 80vh; border: 2px solid rgba(255, 255, 255, 0.55); box-shadow: 0 0 50px rgba(0,0,0,0.85); transform: scale(0.92); transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1); }
+#lightbox.open img { transform: scale(1); }
+#lightbox-caption { margin-top: 16px; font-family: var(--font-serif); font-size: 17px; color: #e8e8f0; letter-spacing: 1px; }
+#lightbox-close { position: absolute; top: 24px; right: 30px; background: none; border: 1px solid rgba(255,255,255,0.3); color: #fff; font-size: 24px; width: 44px; height: 44px; cursor: pointer; }
+#lightbox-close:hover { background: var(--red-primary); border-color: var(--red-primary); }
+
+footer { border-top: 1px solid var(--border-color); padding: 36px 0; text-align: center; font-size: 13px; color: var(--steel-grey); background: #060608; }
+.toast {
+  position: fixed; bottom: 32px; left: 50%; transform: translateX(-50%) translateY(20px);
+  background: linear-gradient(135deg, var(--red-bright), var(--red-dark));
+  color: #fff; padding: 11px 26px; font-size: 14px; font-weight: 600;
+  box-shadow: 0 8px 28px rgba(217, 35, 35, 0.55); opacity: 0; pointer-events: none; transition: all 0.3s ease; z-index: 20000;
+}
+.toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }

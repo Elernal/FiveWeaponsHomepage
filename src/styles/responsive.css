@@ -1,0 +1,51 @@
+    /* =========================================
+       响应式适配
+    ========================================= */
+    @media (max-width: 960px) {
+      .culture-layout, .contact-grid, .pricing-grid, .system-grid, .safety-list { grid-template-columns: 1fr; }
+      .culture-march-grid, .culture-codex-item, .culture-codex-item--reverse, .culture-armory-grid {
+        grid-template-columns: 1fr;
+      }
+      .culture-codex-item--reverse .culture-codex-pair { order: 0; }
+      .culture-armory-media { max-width: 440px; width: 100%; margin: 0 auto; }
+      .schedule-grid, .coach-grid { grid-template-columns: 1fr; }
+      .perks-grid { grid-template-columns: repeat(2, 1fr); }
+      .hanfu-grid { grid-template-columns: repeat(2, 1fr); }
+      .photo-wall { grid-template-columns: repeat(2, 1fr); }
+    }
+    @media (max-width: 768px) {
+      .nav-inner { height: 64px; }
+      .brand { gap: 9px; }
+      .brand-logo-wrap { width: 38px; height: 38px; }
+      .brand-text-cn { font-size: 18px; letter-spacing: 2px; }
+      .brand-text-en { font-size: 9px; letter-spacing: 1px; }
+      .nav-tabs {
+        display: none; position: absolute; top: 64px; left: 0; right: 0;
+        background: rgba(12, 12, 17, 0.98); flex-direction: column; padding: 20px;
+        border-bottom: 1px solid var(--border-color); gap: 10px;
+      }
+      .nav-tabs.open { display: flex; }
+      .nav-tab { width: 100%; text-align: center; }
+      .mobile-menu-btn { display: block; }
+      .hanfu-grid, .perks-grid { grid-template-columns: 1fr; }
+      .equip-grid, .bili-grid { grid-template-columns: 1fr; }
+      .culture-codex-item { padding: 20px; gap: 22px; }
+      .culture-codex-pair { gap: 12px; }
+      .culture-codex-pair--studio-light { grid-template-columns: 1fr; padding: 10px; }
+      .culture-finale { aspect-ratio: 16 / 10; }
+      .culture-finale-overlay { padding: 20px 16px; }
+      .culture-finale-quote { letter-spacing: 1.5px; }
+      .photo-wall { grid-template-columns: repeat(2, 1fr); gap: 12px; }
+      .activity-tab { padding: 9px 18px; font-size: 15px; }
+      .gallery-pagination { margin-top: 28px; gap: 8px; }
+      .gallery-page-btn { min-width: 38px; height: 36px; padding: 0 11px; font-size: 13px; }
+      .gallery-page-summary { width: 100%; text-align: center; margin-left: 0; margin-top: 4px; }
+
+      .hero { min-height: auto; padding: 74px 0 42px; justify-content: flex-start; }
+      .hero-photo-layer { position: relative; inset: auto; width: 100%; aspect-ratio: 4 / 3; }
+      .hero-bg-img { object-position: center center; }
+      .hero-vignette {
+        background: linear-gradient(180deg, rgba(24,32,49,0.38) 0%, rgba(28,36,53,0.10) 48%, rgba(9,9,12,0.55) 83%, #09090c 100%);
+      }
+      .hero-bottom-panel { margin-top: -12px; }
+    }

@@ -1,0 +1,46 @@
+    /* =========================================
+       页签 3：装备介绍
+    ========================================= */
+    .equip-roadmap {
+      background: linear-gradient(90deg, rgba(217,35,35,0.18), rgba(255,255,255,0.03));
+      border: 1px solid rgba(255, 59, 59, 0.45);
+      padding: 24px 28px; margin-bottom: 40px;
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 18px;
+    }
+    .roadmap-steps { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; font-size: 13px; font-weight: 700; }
+    .roadmap-step { background: var(--bg-elevated); border: 1px solid var(--border-color); padding: 6px 14px; color: #fff; }
+    .roadmap-arrow { color: var(--red-bright); }
+
+    .filter-bar { display: flex; justify-content: center; flex-wrap: wrap; gap: 12px; margin-bottom: 38px; }
+    .filter-btn {
+      background: var(--bg-card); border: 1px solid var(--border-color); color: var(--text-muted);
+      padding: 9px 22px; font-size: 14px; font-weight: 600; cursor: pointer; transition: all 0.25s;
+      clip-path: polygon(8px 0, 100% 0, 100% calc(100% - 8px), calc(100% - 8px) 100%, 0 100%, 0 8px);
+    }
+    .filter-btn.active, .filter-btn:hover { background: var(--red-primary); border-color: var(--red-bright); color: #fff; box-shadow: 0 0 18px rgba(217, 35, 35, 0.4); }
+
+    .equip-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(340px, 1fr)); gap: 24px; }
+    .equip-card { background: var(--bg-card); border: 1px solid var(--border-color); display: flex; flex-direction: column; overflow: hidden; }
+    .equip-card.hidden { display: none; }
+    .equip-card:hover { border-color: var(--red-bright); box-shadow: 0 14px 36px rgba(0, 0, 0, 0.55); }
+    .equip-img-box { aspect-ratio: 16 / 10; background: #181822; position: relative; overflow: hidden; border-bottom: 1px solid var(--border-color); cursor: zoom-in; }
+    .equip-img-box img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.5s ease; }
+    .equip-img-box.is-product { background: #ffffff; }
+    .equip-img-box.is-product img { object-fit: contain; padding: 12px; }
+    .equip-img-box.is-portrait img { object-position: center 22%; }
+    .equip-card:hover .equip-img-box img { transform: scale(1.06); }
+    .equip-level-badge { position: absolute; top: 12px; left: 12px; padding: 4px 11px; font-size: 11px; font-weight: 700; letter-spacing: 1px; }
+    .lvl-must { background: var(--red-primary); color: #fff; }
+    .lvl-rec { background: var(--gold-accent); color: #111; }
+    .lvl-weapon { background: #2c2c3c; border: 1px solid #fff; color: #fff; }
+    .equip-spec-pill { position: absolute; bottom: 10px; right: 12px; background: rgba(9, 9, 12, 0.84); border: 1px solid rgba(255,255,255,0.22); font-size: 11px; padding: 3px 9px; color: #e2e8f5; }
+    .equip-body { padding: 24px; flex: 1; display: flex; flex-direction: column; }
+    .equip-body h3 { font-family: var(--font-serif); font-size: 21px; margin-bottom: 8px; }
+    .equip-body p { font-size: 14px; color: var(--text-muted); margin-bottom: 14px; flex: 1; }
+    .equip-tips { background: var(--bg-elevated); border-left: 3px solid var(--red-bright); padding: 10px 14px; font-size: 13px; color: #d6d6e4; }
+
+    .safety-box { margin-top: 46px; background: var(--bg-card); border: 1px solid var(--border-color); border-top: 3px solid var(--gold-accent); padding: 30px; }
+    .safety-box h3 { font-family: var(--font-serif); font-size: 22px; color: var(--gold-accent); margin-bottom: 14px; }
+    .safety-list { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+    .safety-item { font-size: 14px; color: #cfd0de; background: var(--bg-elevated); padding: 18px; border: 1px solid var(--border-color); }
+    .safety-item strong { display: block; color: #fff; margin-bottom: 6px; font-size: 15px; }

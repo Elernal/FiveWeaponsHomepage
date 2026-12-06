@@ -1,0 +1,42 @@
+    <main id="page-gallery" class="page-view">
+      <div class="subpage-banner">
+        <div class="container fade-module">
+          <div class="section-kicker">
+            <span class="diamond-dot"></span> DAILY ACTIVITIES <span class="diamond-dot"></span>
+          </div>
+          <h1>日常活动 · 实拍图集</h1>
+          <p>记录福建五兵馆内风采与汉服活动的精彩瞬间。（点击任意照片可全屏放大）</p>
+        </div>
+      </div>
+
+      <section>
+        <div class="container">
+          <div class="activity-tabs fade-module" role="tablist" aria-label="日常活动分区">
+            <button
+              type="button"
+              class="activity-tab active"
+              role="tab"
+              aria-selected="true"
+              data-gallery-section="venue"
+            >
+              <span>馆内风采</span>
+              <span class="activity-tab-count" data-section-count="venue"></span>
+            </button>
+            <button
+              type="button"
+              class="activity-tab"
+              role="tab"
+              aria-selected="false"
+              data-gallery-section="hanfu"
+            >
+              <span>汉服活动</span>
+              <span class="activity-tab-count" data-section-count="hanfu"></span>
+            </button>
+          </div>
+
+          <div class="photo-wall" id="photoWall" aria-live="polite"></div>
+
+          <nav class="gallery-pagination" id="galleryPagination" aria-label="图片分页导航"></nav>
+        </div>
+      </section>
+    </main>
