@@ -1,18 +1,924 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="zh-CN">
-    <head>
-        <meta charset="UTF-8" />
-        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-        <meta
-            name="description"
-            content="福建五兵 HEMA 历史剑术俱乐部提供汉服文化体验与 HEMA 历史欧洲武术训练。"
-        />
-        <title>福建五兵 HEMA 历史剑术俱乐部 | Five Weapons Militia Barrack</title>
-        <link rel="icon" href="/FiveWeaponsHomepage/favicon.jpg" />
-      <script type="module" crossorigin src="/FiveWeaponsHomepage/assets/index-DbZfcasR.js"></script>
-      <link rel="stylesheet" crossorigin href="/FiveWeaponsHomepage/assets/index-DIBaXaz9.css">
-    </head>
-    <body>
-        <div id="app"></div>
-    </body>
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>福建五兵 · FIVE WEAPONS | 福州 HEMA 历史欧洲武术 & 汉服兵击文化</title>
+  <meta name="description" content="福建五兵（Five Weapons Militia Barrack）福州 HEMA 历史欧洲武术俱乐部，专注黑虎迅捷剑、意大利迅捷剑、意大利长剑教学对练及汉服古装兵击文化。" />
+  <script type="module" crossorigin src="/FiveWeaponsHomepage/assets/index-Bgu2vrSV.js"></script>
+  <link rel="stylesheet" crossorigin href="/FiveWeaponsHomepage/assets/index-BQZlQQbd.css">
+</head>
+<body>
+
+  <!-- 白光剑气斜斩开场帷幕 -->
+  <div id="intro-curtain">
+    <div class="curtain-piece curtain-top">
+      <div class="intro-emblem">
+        <div class="intro-diamond"><span>闽</span></div>
+        <div class="intro-title-cn">福建五兵</div>
+        <div class="intro-title-en">FIVE WEAPONS MILITIA BARRACK</div>
+      </div>
+    </div>
+    <div class="curtain-piece curtain-bottom">
+      <div class="intro-emblem">
+        <div class="intro-diamond"><span>闽</span></div>
+        <div class="intro-title-cn">福建五兵</div>
+        <div class="intro-title-en">FIVE WEAPONS MILITIA BARRACK</div>
+      </div>
+    </div>
+    <div class="intro-flash"></div>
+    <canvas id="intro-canvas"></canvas>
+  </div>
+
+  <button id="replay-slash-btn" title="重播开场白光剑气特效">⚔️ 重播斩屏</button>
+
+  <div id="scroll-progress"></div>
+  <canvas id="fx-canvas"></canvas>
+
+  <!-- 顶部导航栏：[主页 | 五兵文化 | 装备介绍 | 日常活动] -->
+  <header class="navbar">
+    <div class="container nav-inner">
+      <div class="brand" data-page="home">
+        <div class="brand-logo-wrap">
+          <img src="assets/logo-mark.png" alt="福建五兵 Logo" class="brand-logo" data-image-fallback="logo.png" data-brand-fallback />
+        </div>
+        <div>
+          <div class="brand-text-cn">福建五兵</div>
+          <div class="brand-text-en">FIVE WEAPONS MILITIA BARRACK</div>
+        </div>
+      </div>
+
+      <nav class="nav-tabs" id="navTabs">
+        <button class="nav-tab active" data-page="home">主页</button>
+        <button class="nav-tab" data-page="culture">五兵文化</button>
+        <button class="nav-tab" data-page="equipment">装备介绍</button>
+        <button class="nav-tab" data-page="gallery">日常活动</button>
+      </nav>
+
+      <button class="mobile-menu-btn" aria-label="展开菜单">☰</button>
+    </div>
+  </header>
+
+  <div class="pages-wrapper">
+
+    <!-- =========================================================
+         页签 1：主页 (HOME)
+    ========================================================= -->
+    <main id="page-home" class="page-view active">
+
+      <!-- 1. 首屏举剑大合照 -->
+      <section class="hero">
+        <div class="hero-photo-layer">
+          <img id="heroBgImg" class="hero-bg-img" src="assets/hero-venue-cinematic.jpg" alt="福建五兵 HEMA 训练场馆内景" fetchpriority="high" decoding="async" />
+          <div class="hero-vignette"></div>
+        </div>
+
+        <div class="container hero-bottom-panel">
+          <div class="hero-main-row fade-module">
+            <div class="hero-left">
+              <h1 class="hero-title">以古兵之魂 · 赴<span class="metal-text">现代剑道</span></h1>
+              <p class="hero-subtitle">
+                福建五兵（Five Weapons）扎根福州，专注黑虎迅捷剑、意大利迅捷剑、意大利长剑实战教学，融合汉服甲胄与传统兵击文化。
+              </p>
+            </div>
+            <div class="hero-actions">
+              <button class="btn btn-primary" data-copy-qq>加入 QQ 群：644071300</button>
+              <a href="https://space.bilibili.com/10856217?spm_id_from=333.337.0.0" target="_blank" rel="noopener" class="btn btn-outline">
+                B站官方主页 ↗
+              </a>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 2. 课程表 -->
+      <section class="section-alt">
+        <div class="container">
+          <div class="section-header fade-module">
+            <div class="section-kicker"><span class="diamond-dot"></span> TRAINING SCHEDULE <span class="diamond-dot"></span></div>
+            <h2 class="section-title">课程表与活动时间</h2>
+            <p class="section-desc">科学循序渐进的训练节奏，兼顾零基础新人入门与老剑友高强度实战切磋。</p>
+          </div>
+
+          <div class="schedule-grid">
+            <div class="schedule-card tilt-card fade-module" data-delay="0ms">
+              <span class="schedule-day">每周二 · 教学夜</span>
+              <div class="schedule-time">19:00 起</div>
+              <h4>长剑 & 迅捷剑 系统训练教学</h4>
+              <p>涵盖基础步法、架势、挥砍与刺击发力机制、攻防距离控制，非常适合新人打牢基本功。</p>
+            </div>
+            <div class="schedule-card tilt-card fade-module" data-delay="140ms">
+              <span class="schedule-day">每周四 · 进阶夜</span>
+              <div class="schedule-time">19:00 起</div>
+              <h4>长剑 & 迅捷剑 战术与条件实战</h4>
+              <p>深化黑虎迅捷剑、意大利迅捷剑与意大利长剑攻防组合，安排受控强度的条件对抗练习。</p>
+            </div>
+            <div class="schedule-card tilt-card fade-module" data-delay="280ms">
+              <span class="schedule-day">每周末 · 演武日</span>
+              <div class="schedule-time">自由对练</div>
+              <h4>全装自由对练（Free Sparring）</h4>
+              <p>跨兵种实战切磋、规则模拟赛与装备调试，不定期组织汉服古装主题交流活动。</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 3. 三大核心剑术体系 -->
+      <section>
+        <div class="container">
+          <div class="section-header fade-module">
+            <div class="section-kicker"><span class="diamond-dot"></span> FENCING SYSTEMS <span class="diamond-dot"></span></div>
+            <h2 class="section-title">三大核心剑术体系</h2>
+            <p class="section-desc">兼收现代竞技锋芒与古典文献底蕴，构建系统化、可实战检验的兵击教学框架。</p>
+          </div>
+
+          <div class="system-grid">
+            <div class="system-card tilt-card fade-module" data-delay="0ms">
+              <div class="system-media">
+                <img src="assets/system-blacktiger.jpg" alt="黑虎迅捷剑体系" data-placeholder="黑虎迅捷剑配图" />
+                <span class="system-badge">现代竞技锋芒</span>
+              </div>
+              <div class="system-body">
+                <div class="system-en">BLACK TIGER RAPIER</div>
+                <h3>黑虎迅捷剑体系</h3>
+                <p>
+                  源自国际知名 HEMA 迅捷剑冠军 Robert Childs 创立的“黑虎流”现代实战迅捷剑体系。立足高强度锦标赛对抗，强调以极简、高效、爆发力强的现代步法与节奏陷阱压制对手，在单剑与剑匕对抗中极具侵略性与观赏性。
+                </p>
+                <ul class="system-points">
+                  <li>动态步法与极具压迫感的距离切换</li>
+                  <li>凌厉的拍击（Beat）、假动作与抓时机反击</li>
+                  <li>高度贴合现代 HEMA 竞赛规则与实战节奏</li>
+                </ul>
+              </div>
+            </div>
+
+            <div class="system-card tilt-card fade-module" data-delay="140ms">
+              <div class="system-media">
+                <img src="assets/system-italian-rapier.jpg" alt="意大利迅捷剑体系" data-placeholder="意大利迅捷剑配图" />
+                <span class="system-badge">文艺复兴古典</span>
+              </div>
+              <div class="system-body">
+                <div class="system-en">ITALIAN RAPIER</div>
+                <h3>意大利迅捷剑体系</h3>
+                <p>
+                  传承自 17 世纪文艺复兴剑术大师（如法布里斯 Fabris、卡波费罗 Capo Ferro、吉甘蒂 Giganti 等）的经典文献体系。以精密的几何角度、中线控制和优雅致命的长距离弓步突刺著称，是单手刺剑艺术的典范。
+                </p>
+                <ul class="system-points">
+                  <li>严谨的剑身压制（Stringeren）与中线防守反击</li>
+                  <li>单剑长距离弓步突刺与换线绕刺技术</li>
+                  <li>经典“迅捷剑 + 招架匕首 / 披风”双兵协同</li>
+                </ul>
+              </div>
+            </div>
+
+            <div class="system-card tilt-card fade-module" data-delay="280ms">
+              <div class="system-media">
+                <img src="assets/system-italian-longsword.jpg" alt="意大利长剑体系" data-placeholder="意大利长剑配图" />
+                <span class="system-badge">双手钢剑战艺</span>
+              </div>
+              <div class="system-body">
+                <div class="system-en">ITALIAN LONGSWORD</div>
+                <h3>意大利长剑体系</h3>
+                <p>
+                  扎根于中世纪大师菲奥雷（Fiore dei Liberi《战斗之花》）与瓦迪等历史典籍的双手长剑武术。体系浑然一体，将鲜明的架势（Poste）、大开大合的远战斩刺与近身控剑、摔拿、缴械无缝衔接，兼具深厚历史底蕴与硬核实战力量。
+                </p>
+                <ul class="system-points">
+                  <li>清晰的十二架势（Poste）攻防转换逻辑</li>
+                  <li>远战（Zogo Largo）挥砍刺击与精准打断</li>
+                  <li>近战（Zogo Stretto）控剑、半剑术与缠斗思路</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 4. 会员费用与福利 -->
+      <section class="section-alt">
+        <div class="container">
+          <div class="section-header fade-module">
+            <div class="section-kicker"><span class="diamond-dot"></span> MEMBERSHIP & PERKS <span class="diamond-dot"></span></div>
+            <h2 class="section-title">会员费用与专属福利</h2>
+            <p class="section-desc">透明实惠的场馆收费机制，特别设立在校学生优惠与好友拼单次卡。</p>
+          </div>
+
+          <div class="free-trial-banner fade-module">
+            <div>
+              <h3>🎁 新人专属：第一次线下活动免费体验！</h3>
+              <p style="font-size:14px;color:#e0e0ea;margin-top:4px;">先挥剑感受氛围，喜欢再办卡。场馆提供新人体验护具与剑具。</p>
+            </div>
+            <button class="btn btn-gold" data-copy-qq>进群预约免费体验</button>
+          </div>
+
+          <div class="pricing-grid">
+            <div class="price-card featured tilt-card fade-module" data-delay="0ms">
+              <span class="price-badge">高频训练推荐</span>
+              <h3>月卡 · 畅练会员</h3>
+              <p class="price-sub">适合每周稳定参与周二/周四教学与周末自由对练的剑友</p>
+              <div class="price-tiers">
+                <div class="tier-box">
+                  <div class="tier-label">成人月卡</div>
+                  <div class="tier-amount"><small>¥</small>350</div>
+                </div>
+                <div class="tier-box">
+                  <div class="tier-label">在校学生月卡</div>
+                  <div class="tier-amount"><small>¥</small>290</div>
+                </div>
+              </div>
+              <ul class="price-rules">
+                <li>包含当月所有周二、周四常规长剑 & 迅捷剑教学</li>
+                <li>包含当月所有周末馆内自由对练场次</li>
+                <li><strong>使用说明：</strong>月卡仅限本人使用，不可转借</li>
+              </ul>
+            </div>
+
+            <div class="price-card tilt-card fade-module" data-delay="160ms">
+              <span class="price-badge" style="background:linear-gradient(135deg,#4c4c5e,#2c2c38);">灵活可拼单</span>
+              <h3>次卡 · 十次畅行</h3>
+              <p class="price-sub">适合时间不固定，或与朋友、同学结伴同行的剑友</p>
+              <div class="price-tiers">
+                <div class="tier-box">
+                  <div class="tier-label">成人（十次）</div>
+                  <div class="tier-amount"><small>¥</small>600</div>
+                </div>
+                <div class="tier-box">
+                  <div class="tier-label">在校生（十次）</div>
+                  <div class="tier-amount"><small>¥</small>540</div>
+                </div>
+              </div>
+              <ul class="price-rules">
+                <li>单次折合仅 ¥54 ~ ¥60，按次核销无压力</li>
+                <li>教学夜与周末自由对练场次均可通用</li>
+                <li><strong>超值福利：</strong>次卡支持多人拼单共享使用！</li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="perks-grid">
+            <div class="perk-item fade-module" data-delay="0ms">
+              <div class="perk-icon"><span>器</span></div>
+              <h5>公用装备借用</h5>
+              <p>馆内提供训练剑与基础护具，助新手平滑过渡配装期</p>
+            </div>
+            <div class="perk-item fade-module" data-delay="120ms">
+              <div class="perk-icon"><span>修</span></div>
+              <h5>选购与保养指导</h5>
+              <p>避坑团购渠道推荐，提供剑具除锈与基础维护协助</p>
+            </div>
+            <div class="perk-item fade-module" data-delay="240ms">
+              <div class="perk-icon"><span>礼</span></div>
+              <h5>汉服文化活动优先</h5>
+              <p>优先参与馆内汉服甲胄主题拍摄、外展与跨界沙龙</p>
+            </div>
+            <div class="perk-item fade-module" data-delay="360ms">
+              <div class="perk-icon"><span>战</span></div>
+              <h5>赛事备战与交流</h5>
+              <p>组织跨城交流赛与国内 HEMA 赛事组队集训支持</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 5. 名誉教练 -->
+      <section>
+        <div class="container">
+          <div class="section-header fade-module">
+            <div class="section-kicker"><span class="diamond-dot"></span> HONORARY COACHES <span class="diamond-dot"></span></div>
+            <h2 class="section-title">名誉教练与教研团队</h2>
+            <p class="section-desc">深耕历史文献与实战赛场的引路人，带你少走弯路，领略冷兵器博弈的纯粹乐趣。</p>
+          </div>
+
+          <div class="coach-grid">
+            <div class="coach-card tilt-card fade-module" data-delay="0ms">
+              <div class="coach-photo">
+                <img src="assets/coach-1.jpg" alt="名誉教练 1" data-placeholder="教练照片 01" />
+              </div>
+              <div class="coach-body">
+                <div class="coach-role">名誉总教练</div>
+                <h4>[教练姓名/昵称]</h4>
+                <p>长期研习意大利长剑与现代竞赛体系，具备丰富的国内 HEMA 赛事执裁与实战教学经验，擅长将古籍剑理转化为易懂的现代训练法。</p>
+                <div class="coach-specs">
+                  <span>意大利长剑</span><span>实战战术</span><span>新手启蒙</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="coach-card tilt-card fade-module" data-delay="140ms">
+              <div class="coach-photo">
+                <img src="assets/coach-2.jpg" alt="名誉教练 2" data-placeholder="教练照片 02" />
+              </div>
+              <div class="coach-body">
+                <div class="coach-role">迅捷剑主教练</div>
+                <h4>[教练姓名/昵称]</h4>
+                <p>专注黑虎迅捷剑与意大利迅捷剑体系，注重节奏变化、距离把控、剑身控制与步法爆发，攻守犀利流畅。</p>
+                <div class="coach-specs">
+                  <span>黑虎迅捷剑</span><span>意大利迅捷剑</span><span>剑与匕首</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="coach-card tilt-card fade-module" data-delay="280ms">
+              <div class="coach-photo">
+                <img src="assets/coach-3.jpg" alt="名誉教练 3" data-placeholder="教练照片 03" />
+              </div>
+              <div class="coach-body">
+                <div class="coach-role">五兵文化顾问</div>
+                <h4>[顾问姓名/昵称]</h4>
+                <p>负责俱乐部汉服甲胄活动策划、传统服饰礼仪与兵击外景拍摄组织，推动古风武备与现代剑击破圈融合。</p>
+                <div class="coach-specs">
+                  <span>汉服活动</span><span>甲胄武备</span><span>文化策划</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 6. B 站账号 -->
+      <section class="section-alt">
+        <div class="container">
+          <div class="section-header fade-module">
+            <h2 class="section-title">B 站账号</h2>
+          </div>
+
+          <div class="bili-grid">
+            <div class="bili-card tilt-card fade-module" data-delay="0ms">
+              <h3 class="bili-name">貔貅爸爸orz</h3>
+              <p class="bili-desc">福州hema兵击可以联系我 福建五兵团练营</p>
+              <a class="bili-btn" href="https://space.bilibili.com/10856217" target="_blank" rel="noopener">前往 B 站主页 ↗</a>
+            </div>
+
+            <div class="bili-card tilt-card fade-module" data-delay="150ms">
+              <h3 class="bili-name">会灰的房子</h3>
+              <p class="bili-desc">福建五兵训练营，想在福州练习长剑，军刀，迅捷剑，剑盾的可以联系我</p>
+              <a class="bili-btn" href="https://space.bilibili.com/40896323" target="_blank" rel="noopener">前往 B 站主页 ↗</a>
+            </div>
+
+            <div class="bili-card tilt-card fade-module" data-delay="300ms">
+              <h3 class="bili-name">RobertChilds</h3>
+              <p class="bili-desc">Rapier Swordsman from US，该账号系Rob本人授权转发，代运营</p>
+              <a class="bili-btn" href="https://space.bilibili.com/3546930154048270" target="_blank" rel="noopener">前往 B 站主页 ↗</a>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 7. 场馆地图与联系方式 -->
+      <section>
+        <div class="container">
+          <div class="section-header fade-module">
+            <div class="section-kicker"><span class="diamond-dot"></span> LOCATION & CONTACT <span class="diamond-dot"></span></div>
+            <h2 class="section-title">场馆地址与联系方式</h2>
+            <p class="section-desc">欢迎福州及周边地区剑友、汉服同袍随时联络到馆体验！</p>
+          </div>
+
+          <div class="contact-grid">
+            <div class="map-card fade-module" data-delay="0ms">
+              <div class="map-visual">
+                <div class="radar-pulse"></div>
+                <div class="map-pin"><span>闽</span></div>
+                <h4 style="font-family:var(--font-serif);font-size:21px;margin-bottom:6px;position:relative;z-index:2;">福建五兵 · 福州演武场馆</h4>
+                <p style="font-size:14px;color:var(--text-muted);margin-bottom:20px;position:relative;z-index:2;">福建省福州市金山浦上工业B区47号楼</p>
+                <div style="display:flex;gap:12px;flex-wrap:wrap;justify-content:center;position:relative;z-index:2;">
+                  <a class="btn btn-primary" style="padding:9px 18px;font-size:13px;"
+                     href="https://uri.amap.com/search?keyword=%E7%A6%8F%E5%BB%BA%E7%9C%81%E7%A6%8F%E5%B7%9E%E5%B8%82%E9%87%91%E5%B1%B1%E6%B5%A6%E4%B8%8A%E5%B7%A5%E4%B8%9AB%E5%8C%BA47%E5%8F%B7%E6%A5%BC"
+                     target="_blank" rel="noopener">高德地图导航 ↗</a>
+                  <a class="btn btn-outline" style="padding:9px 18px;font-size:13px;"
+                     href="https://map.baidu.com/search/%E7%A6%8F%E5%BB%BA%E7%9C%81%E7%A6%8F%E5%B7%9E%E5%B8%82%E9%87%91%E5%B1%B1%E6%B5%A6%E4%B8%8A%E5%B7%A5%E4%B8%9AB%E5%8C%BA47%E5%8F%B7%E6%A5%BC"
+                     target="_blank" rel="noopener">百度地图导航 ↗</a>
+                </div>
+              </div>
+              <p style="font-size:13px;color:var(--text-muted);">
+                💡 提示：到访前请先通过 QQ 群联系群主或管理员确认当日开馆时间与入园指引。
+              </p>
+            </div>
+
+            <div class="contact-card fade-module" data-delay="160ms">
+              <div class="contact-item">
+                <div class="contact-label">官方交流 QQ 群（体验报名 / 联系管理员）</div>
+                <div class="contact-value">
+                  <span style="color:var(--red-bright);text-shadow:0 0 16px rgba(255,59,59,0.4);">644071300</span>
+                  <button class="copy-btn" data-copy-qq>点击复制群号</button>
+                </div>
+              </div>
+              <div class="contact-item">
+                <div class="contact-label">Bilibili 官方账号</div>
+                <div class="contact-value">
+                  <span style="font-size:16px;">福建五兵官方 B站</span>
+                  <a href="https://space.bilibili.com/10856217?spm_id_from=333.337.0.0" target="_blank" rel="noopener" class="copy-btn">立即访问 ↗</a>
+                </div>
+              </div>
+              <div class="contact-item">
+                <div class="contact-label">场馆详细地址</div>
+                <div class="contact-value" style="font-size:16px;font-weight:500;">福建省福州市金山浦上工业B区47号楼</div>
+              </div>
+              <div class="contact-item">
+                <div class="contact-label">常规活动时间</div>
+                <div style="font-size:14px;color:#d6d6e2;line-height:1.85;">
+                  • 周二 / 周四 19:00：长剑 & 迅捷剑训练教学<br />
+                  • 周末：自由对练（参加请联系群主或管理员）
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- =========================================================
+         页签 2：五兵文化 (CULTURE · 专注汉服与传统武备活动)
+    ========================================================= -->
+    <main id="page-culture" class="page-view">
+      <div class="subpage-banner">
+        <div class="container fade-module">
+          <div class="section-kicker"><span class="diamond-dot"></span> FIVE WEAPONS CULTURE <span class="diamond-dot"></span></div>
+          <h1>五兵文化 · 衣冠剑影</h1>
+          <p>以衣冠承古韵，以甲胄见风骨。在现代兵击训练之外，探索中华传统甲胄形制、汉服仪礼与东方武备美学。</p>
+        </div>
+      </div>
+
+      <!-- 第一区：开篇定调 · 礼武同行 -->
+      <section>
+        <div class="container">
+          <div class="section-header fade-module">
+            <div class="section-kicker"><span class="diamond-dot"></span> HANFU & MARTIAL HERITAGE <span class="diamond-dot"></span></div>
+            <h2 class="section-title">汉服甲胄 · 礼武同行</h2>
+            <p class="section-desc">当传统汉服与历史甲胄走出古籍画卷，走进真实的挥剑与演武现场，感受刚柔并济的东方尚武风骨。</p>
+          </div>
+
+          <div class="culture-layout">
+            <div class="culture-story tilt-card fade-module" data-delay="0ms">
+              <div class="seal-stamp">闽<br />武</div>
+              <h3>文武兼修 · 汉服与传统武备同行</h3>
+              <p>
+                在福建五兵，我们不仅追求现代 HEMA 赛场上的竞技与严谨，也长期珍视中华传统服饰与历史武备文化。俱乐部围绕<strong>汉服礼武交流、传统甲胄鉴赏、明代武备形制展示及主题外拍巡游</strong>开展特色文化活动。
+              </p>
+              <p>
+                无论你是资深汉服同袍、甲胄武备爱好者，还是对传统冷兵器与古风仪礼怀抱热忱的新朋友，都可以在这里近距离了解历史甲胄的构造美学，体验从书本走向现实的演武氛围。
+              </p>
+              <div class="culture-tags">
+                <span class="culture-tag">汉服礼武交流</span>
+                <span class="culture-tag">传统甲胄鉴赏</span>
+                <span class="culture-tag">明代武备形制</span>
+                <span class="culture-tag">中西冷兵器跨界</span>
+              </div>
+            </div>
+
+            <div class="hanfu-grid">
+              <div class="hanfu-card tilt-card fade-module" data-delay="120ms" data-lightbox-src="assets/culture-infantry-rank.jpg" data-lightbox-caption="衣冠剑影 · 甲士列队行进，展现传统铁甲与冷兵器并行的肃穆仪态">
+                <img src="assets/culture-infantry-rank.jpg" alt="传统甲士列队行进" data-placeholder="传统甲士列队图" />
+                <div class="hanfu-overlay">
+                  <div class="vertical-tag">衣冠剑影</div>
+                  <div class="hanfu-info">
+                    <h4>披甲执锐</h4>
+                    <p>铁甲步卒列队前行，再现古风军容仪态</p>
+                  </div>
+                </div>
+              </div>
+
+              <div class="hanfu-card tilt-card fade-module" data-delay="240ms" data-lightbox-src="assets/culture-banners.jpg" data-lightbox-caption="旌旗如林 · 青、黄、白三色军旗高扬，呈现古风军阵礼仪与仪仗风貌">
+                <img src="assets/culture-banners.jpg" alt="传统军旗与甲士侧影" data-placeholder="传统军旗仪仗图" />
+                <div class="hanfu-overlay">
+                  <div class="vertical-tag">旌旗如林</div>
+                  <div class="hanfu-info">
+                    <h4>仪仗军旗</h4>
+                    <p>三色战旗迎风招展，勾勒传统军阵礼序</p>
+                  </div>
+                </div>
+              </div>
+
+              <div class="hanfu-card tilt-card fade-module" data-delay="360ms" data-lightbox-src="assets/culture-helmet-closeup.jpg" data-lightbox-caption="玄甲承锋 · 兽面凤翅铁盔与三叉盔顶近景，细看传统武备锻造纹饰">
+                <img src="assets/culture-helmet-closeup.jpg" alt="兽面凤翅铁盔特写" data-placeholder="传统铁盔细节图" />
+                <div class="hanfu-overlay">
+                  <div class="vertical-tag">玄甲承锋</div>
+                  <div class="hanfu-info">
+                    <h4>盔甲工艺细节</h4>
+                    <p>鎏金兽面凤翅铁盔，细品传统锻造纹饰</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 第二区：军阵巡游 · 大画幅实拍 -->
+      <section class="section-alt">
+        <div class="container">
+          <div class="section-header fade-module">
+            <div class="section-kicker"><span class="diamond-dot"></span> FORMATION & PARADE <span class="diamond-dot"></span></div>
+            <h2 class="section-title">军阵风采 · 仪礼巡游</h2>
+            <p class="section-desc">当单人甲胄汇聚成列，长枪、旌旗与铁甲交织出独属于东方军阵的秩序与威仪。</p>
+          </div>
+
+          <div class="culture-march-grid">
+            <article class="culture-march-card tilt-card fade-module" data-delay="0ms" data-lightbox-src="assets/culture-gate-march.jpg" data-lightbox-caption="城门列阵 · 红袍主将居中、铁甲步卒执长枪护卫，还原传统军阵行进气势">
+              <div class="culture-march-media">
+                <img src="assets/culture-gate-march.jpg" alt="城门洞出征方阵实拍" data-placeholder="城门出征方阵图" />
+              </div>
+              <div class="culture-march-caption">
+                <span class="culture-card-index">01 · FORMATION</span>
+                <h3>城门列阵 · 仪礼出征</h3>
+                <p>红袍主将居中、两侧铁甲步卒执长枪护卫，在城门光影中还原传统军阵出征的庄重气势。</p>
+              </div>
+            </article>
+
+            <article class="culture-march-card tilt-card fade-module" data-delay="140ms" data-lightbox-src="assets/culture-festival-march.jpg" data-lightbox-caption="户外巡游 · 传统甲胄方阵线下巡游展示，重现明代武备的秩序与厚重感">
+              <div class="culture-march-media">
+                <img src="assets/culture-festival-march.jpg" alt="传统甲胄方阵户外巡游实拍" data-placeholder="甲胄方阵巡游图" />
+              </div>
+              <div class="culture-march-caption">
+                <span class="culture-card-index">02 · PARADE</span>
+                <h3>户外巡游 · 甲影纵横</h3>
+                <p>成排铁甲与旌旗在户外行进展示，近距离呈现明代武备群像的层叠质感与行军仪态。</p>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- 第三区：制式武备图鉴 · 双姿对照 -->
+      <section>
+        <div class="container">
+          <div class="section-header fade-module">
+            <div class="section-kicker"><span class="diamond-dot"></span> ARMOR & WEAPON CODEX <span class="diamond-dot"></span></div>
+            <h2 class="section-title">制式武备 · 形制图鉴</h2>
+            <p class="section-desc">从主将布面铁甲、禁卫柳叶铁甲到明代火器兵鸟铳全装，通过正反与动静双姿对照，细看传统甲胄的形制与穿戴细节。（点击图片可全屏放大）</p>
+          </div>
+
+          <div class="culture-codex-list">
+            <!-- 图鉴 01：主将布面铁甲（左文右图） -->
+            <article class="culture-codex-item fade-module" data-delay="0ms">
+              <div class="culture-codex-info">
+                <span class="culture-card-index">CODEX 01 · GENERAL ARMOR</span>
+                <h3>主将布面铁甲</h3>
+                <p>
+                  外覆靛蓝与朱红布面、内嵌铁甲片并以铜铁铆钉固定，在防护性能与礼仪威仪之间取得平衡。胸前配圆形护心镜，双臂衔接金属肩吞与长臂甲，勾勒出明代主将挺拔厚重的轮廓。
+                </p>
+                <div class="culture-tags">
+                  <span class="culture-tag">布面铁甲</span>
+                  <span class="culture-tag">护心镜</span>
+                  <span class="culture-tag">肩吞臂甲</span>
+                </div>
+              </div>
+              <div class="culture-codex-pair">
+                <figure class="culture-codex-shot tilt-card" data-lightbox-src="assets/culture-general-front.jpg" data-lightbox-caption="主将布面铁甲 · 正面全身，配护心镜、臂甲与佩刀">
+                  <img src="assets/culture-general-front.jpg" alt="主将布面铁甲正面全身" data-placeholder="主将布面铁甲正面图" />
+                  <figcaption>正面全身</figcaption>
+                </figure>
+                <figure class="culture-codex-shot tilt-card" data-lightbox-src="assets/culture-general-side.jpg" data-lightbox-caption="主将布面铁甲 · 侧身平指持剑姿态，展示肩吞与臂甲结构">
+                  <img src="assets/culture-general-side.jpg" alt="主将布面铁甲侧身持剑姿态" data-placeholder="主将布面铁甲侧姿图" />
+                  <figcaption>侧姿持剑</figcaption>
+                </figure>
+              </div>
+            </article>
+
+            <!-- 图鉴 02：皇城守卫制式柳叶铁甲（左图右文） -->
+            <article class="culture-codex-item culture-codex-item--reverse fade-module" data-delay="80ms">
+              <div class="culture-codex-info">
+                <span class="culture-card-index">CODEX 02 · LAMELLAR ARMOR</span>
+                <h3>皇城守卫制式柳叶铁甲</h3>
+                <p>
+                  通体采用黑漆柳叶形铁甲片细密编缀而成，配完整护颈顿项与及膝长裙甲，防护严密且层次分明。背部饰有醒目红底金字「勇」字背牌，再现明初禁卫武备工整严谨的制式风貌。
+                </p>
+                <div class="culture-tags">
+                  <span class="culture-tag">黑漆柳叶甲</span>
+                  <span class="culture-tag">顿项护颈</span>
+                  <span class="culture-tag">勇字背牌</span>
+                </div>
+              </div>
+              <div class="culture-codex-pair">
+                <figure class="culture-codex-shot tilt-card" data-lightbox-src="assets/culture-hongwu-front.jpg" data-lightbox-caption="制式柳叶铁甲 · 正面按刀而立，黑漆金钉甲叶与顿项护颈细节">
+                  <img src="assets/culture-hongwu-front.jpg" alt="皇城守卫制式柳叶铁甲正面" data-placeholder="柳叶铁甲正面图" />
+                  <figcaption>正面按刀</figcaption>
+                </figure>
+                <figure class="culture-codex-shot tilt-card" data-lightbox-src="assets/culture-hongwu-back.jpg" data-lightbox-caption="制式柳叶铁甲 · 背面细节，红底金字勇字背牌与横刀佩具">
+                  <img src="assets/culture-hongwu-back.jpg" alt="皇城守卫制式柳叶铁甲背面勇字背牌" data-placeholder="柳叶铁甲背面图" />
+                  <figcaption>背面背牌</figcaption>
+                </figure>
+              </div>
+            </article>
+
+            <!-- 图鉴 03：明代火器兵 · 鸟铳手（左文右图，独立白底缓冲框） -->
+            <article class="culture-codex-item fade-module" data-delay="120ms">
+              <div class="culture-codex-info">
+                <span class="culture-card-index">CODEX 03 · MATCHLOCK MUSKETEER</span>
+                <h3>明代火器兵 · 鸟铳手</h3>
+                <p>
+                  展现冷热兵器并用时代的明军火器兵装具：外穿轻便靛蓝布面棉甲、头戴红缨铁盔，腰间成排火药管与弹药袋便于快速装填。立姿行军与跪姿瞄准对照，清晰呈现火绳枪兵的携行与射击姿态。
+                </p>
+                <div class="culture-tags">
+                  <span class="culture-tag">鸟铳火器</span>
+                  <span class="culture-tag">布面棉甲</span>
+                  <span class="culture-tag">药管弹袋</span>
+                </div>
+              </div>
+              <div class="culture-codex-pair culture-codex-pair--studio-light">
+                <figure class="culture-codex-shot culture-codex-shot--stand tilt-card" data-lightbox-src="assets/culture-musketeer-stand.jpg" data-lightbox-caption="明代鸟铳手 · 持铳立姿，展示棉甲、红缨铁盔、鸟铳与腰挂药管">
+                  <img src="assets/culture-musketeer-stand.jpg" alt="明代鸟铳手正面持铳立姿" data-placeholder="鸟铳手立姿图" />
+                  <figcaption>持铳立姿</figcaption>
+                </figure>
+                <figure class="culture-codex-shot culture-codex-shot--kneel tilt-card" data-lightbox-src="assets/culture-musketeer-kneel.jpg" data-lightbox-caption="明代鸟铳手 · 跪姿瞄准射击，完整呈现火绳枪持握与携行装具">
+                  <img src="assets/culture-musketeer-kneel.jpg" alt="明代鸟铳手跪姿瞄准姿态" data-placeholder="鸟铳手跪姿图" />
+                  <figcaption>跪姿瞄准</figcaption>
+                </figure>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- 第四区：武库整备与沙场收尾 -->
+      <section class="section-alt">
+        <div class="container">
+          <div class="culture-armory-grid">
+            <figure class="culture-armory-media tilt-card fade-module" data-delay="0ms" data-lightbox-src="assets/culture-helmets-rack.jpg" data-lightbox-caption="武备整备 · 成排传统铁盔与顿项整齐陈列，体现可穿戴复原武备的日常整备">
+              <img src="assets/culture-helmets-rack.jpg" alt="成排传统铁盔与顿项陈列实景" data-placeholder="甲盔陈列实景图" />
+              <figcaption>传统甲盔整备实景</figcaption>
+            </figure>
+
+            <div class="culture-armory-content fade-module" data-delay="120ms">
+              <div class="section-kicker"><span class="diamond-dot"></span> ARMORY & EXCHANGE <span class="diamond-dot"></span></div>
+              <h2 class="section-title">实甲整备 · 开放交流</h2>
+              <p>
+                传统甲胄并非只停留在古籍插图或玻璃展柜里的静物。从一顶凤翅铁盔的弧度、一排顿项甲片的编缀，到整套甲胄披挂后的重心与活动方式，只有在真实整备与穿戴交流中，才能体会古人造甲的实用智慧。
+              </p>
+              <p>
+                欢迎对汉服仪礼、历史甲胄与冷兵器文化感兴趣的朋友走进福建五兵：既可以交流传统武备形制与文化活动，也可以同步了解并体验现代 HEMA 实战护具与钢剑对抗。
+              </p>
+              <div class="culture-armory-actions">
+                <button class="btn btn-gold" data-page="equipment">查看现代对抗装备</button>
+                <button class="btn btn-outline" data-copy-qq>复制 QQ 群号交流</button>
+              </div>
+            </div>
+          </div>
+
+          <figure class="culture-finale fade-module" data-delay="160ms" data-lightbox-src="assets/culture-cavalry.jpg" data-lightbox-caption="策马扬尘 · 沙场红甲骑兵背影群像，以厚重史诗感收束五兵传统武备文化">
+            <img src="assets/culture-cavalry.jpg" alt="沙场红甲骑兵背影群像" data-placeholder="沙场骑兵群像图" />
+            <figcaption class="culture-finale-overlay">
+              <span class="culture-finale-kicker">FIVE WEAPONS · MARTIAL HERITAGE</span>
+              <p class="culture-finale-quote">衣冠为礼，甲胄为骨，以今人之姿续写千年武备风华。</p>
+            </figcaption>
+          </figure>
+        </div>
+      </section>
+    </main>
+
+    <!-- =========================================================
+         页签 3：装备介绍 (EQUIPMENT)
+    ========================================================= -->
+    <main id="page-equipment" class="page-view">
+      <div class="subpage-banner">
+        <div class="container fade-module">
+          <div class="section-kicker"><span class="diamond-dot"></span> EQUIPMENT & PROTECTIVE GEAR <span class="diamond-dot"></span></div>
+          <h1>HEMA 装备护具介绍</h1>
+          <p>安全永远是冷兵器实战的第一前提。一文读懂 HEMA 护具安全等级、各部位装备详解与新手分阶段采购路线。</p>
+        </div>
+      </div>
+
+      <section>
+        <div class="container">
+          <div class="equip-roadmap fade-module">
+            <div>
+              <strong style="font-size:16px;color:#fff;display:block;margin-bottom:4px;">📌 新人零门槛提示：首次体验无需自购装备（馆内提供公用器材）</strong>
+              <span style="font-size:13px;color:var(--text-muted);">确定长期练习后，建议遵循“护具优先于兵器”的原则分阶段购置：</span>
+            </div>
+            <div class="roadmap-steps">
+              <span class="roadmap-step">① 面罩 + 护喉</span>
+              <span class="roadmap-arrow">→</span>
+              <span class="roadmap-step">② 手套 + 击剑服</span>
+              <span class="roadmap-arrow">→</span>
+              <span class="roadmap-step">③ 关节/下肢护具</span>
+              <span class="roadmap-arrow">→</span>
+              <span class="roadmap-step">④ 个人训练钢剑</span>
+            </div>
+          </div>
+
+          <div class="filter-bar fade-module">
+            <button class="filter-btn active" data-filter="all">全部装备 (10)</button>
+            <button class="filter-btn" data-filter="core">核心安全护具</button>
+            <button class="filter-btn" data-filter="limb">手部与四肢护具</button>
+            <button class="filter-btn" data-filter="weapon">训练钢剑与武器</button>
+          </div>
+
+          <div class="equip-grid" id="equipGrid">
+            <div class="equip-card tilt-card fade-module" data-cat="core" data-delay="0ms">
+              <div class="equip-img-box is-product" data-lightbox-src="assets/equip-mask.jpg" data-lightbox-caption="1600N 击剑面罩">
+                <img src="assets/equip-mask.jpg" alt="1600N 击剑面罩" loading="lazy" decoding="async" data-placeholder="1600N 击剑面罩图" />
+                <span class="equip-level-badge lvl-must">全装必备 · 首位</span>
+                <span class="equip-spec-pill">1600N 认证 / FIE CEN2</span>
+              </div>
+              <div class="equip-body">
+                <h3>1600N 击剑面罩</h3>
+                <p>保护面部与下颌的核心防线。350N 面罩仅适用于低强度基础训练；进行钢剑对抗强烈建议一步到位选择 1600N FIE/CEN2 等级面罩，防止钢网受重击凹陷。</p>
+                <div class="equip-tips">💡 选购要点：贴合头围不晃动，钢网抗凹陷且视野通透。</div>
+              </div>
+            </div>
+
+            <div class="equip-card tilt-card fade-module" data-cat="core" data-delay="130ms">
+              <div class="equip-img-box is-portrait" data-lightbox-src="assets/equip-overlay.jpg" data-lightbox-caption="面罩护后脑（脑垫）">
+                <img src="assets/equip-overlay.jpg" alt="面罩护后脑脑垫" loading="lazy" decoding="async" data-placeholder="护后脑脑垫图" />
+                <span class="equip-level-badge lvl-must">全装必备</span>
+                <span class="equip-spec-pill">硬质护脑 / 覆盖枕骨</span>
+              </div>
+              <div class="equip-body">
+                <h3>面罩护后脑（脑垫）</h3>
+                <p>套在击剑面罩外侧的加厚缓冲罩与硬质后脑护板，专门弥补传统击剑面罩头顶与后脑勺防护不足的问题，有效缓冲钢剑劈砍冲击并防止后脑受击。</p>
+                <div class="equip-tips">💡 选购要点：后脑硬板需完整覆盖枕骨位置，绑带与面罩贴合稳固。</div>
+              </div>
+            </div>
+
+            <div class="equip-card tilt-card fade-module" data-cat="core" data-delay="260ms">
+              <div class="equip-img-box" data-lightbox-src="assets/equip-gorget.jpg" data-lightbox-caption="HEMA 硬质护喉">
+                <img src="assets/equip-gorget.jpg" alt="硬质护喉" loading="lazy" decoding="async" data-placeholder="硬质护喉图" />
+                <span class="equip-level-badge lvl-must">全装必备</span>
+                <span class="equip-spec-pill">防刺硬壳护颈</span>
+              </div>
+              <div class="equip-body">
+                <h3>硬质护喉（Gorget）</h3>
+                <p>佩戴在击剑服领口内侧，专门防护颈部气管与锁骨脆弱区域，防止刺击剑尖穿过面罩护围下方造成危险，是所有兵种对抗的绝对必需品。</p>
+                <div class="equip-tips">💡 选购要点：正面必须带硬质防护片，同时兼顾转头与低头舒适度。</div>
+              </div>
+            </div>
+
+            <div class="equip-card tilt-card fade-module" data-cat="core" data-delay="260ms">
+              <div class="equip-img-box is-product" data-lightbox-src="assets/equip-jacket.jpg" data-lightbox-caption="HEMA 防刺击剑服与护胸">
+                <img src="assets/equip-jacket.jpg" alt="HEMA 击剑服" loading="lazy" decoding="async" data-placeholder="HEMA 击剑服图" />
+                <span class="equip-level-badge lvl-must">全装必备</span>
+                <span class="equip-spec-pill">350N / 800N 防刺</span>
+              </div>
+              <div class="equip-body">
+                <h3>HEMA 击剑服 + 内置护胸</h3>
+                <p>区别于现代击剑轻薄服装，HEMA 击剑服兼具 350N/800N 防穿刺标准与厚实缓震填充，可抵御钢剑重斩与猛刺。搭配硬质内置护胸可进一步分散正面刺击冲击力。</p>
+                <div class="equip-tips">💡 选购要点：长剑对抗建议选缓震厚款，迅捷剑可兼顾轻量化与高防刺等级。</div>
+              </div>
+            </div>
+
+            <div class="equip-card tilt-card fade-module" data-cat="limb" data-delay="0ms">
+              <div class="equip-img-box is-product" data-lightbox-src="assets/equip-heavy-gloves.jpg" data-lightbox-caption="长剑重型硬壳护手">
+                <img src="assets/equip-heavy-gloves.jpg" alt="重型护手" loading="lazy" decoding="async" data-placeholder="长剑重型护手图" />
+                <span class="equip-level-badge lvl-must">长剑实战必备</span>
+                <span class="equip-spec-pill">龙虾手 / 硬壳五指</span>
+              </div>
+              <div class="equip-body">
+                <h3>长剑重型硬壳护手</h3>
+                <p>钢长剑对抗中，双手是受击频率最高且最易骨折的部位。必须使用专业“龙虾手（连指重型壳）”或经过高强度实战检验的硬壳分指重型护手，切勿佩戴普通软手套打长剑实战。</p>
+                <div class="equip-tips">💡 选购要点：重点检查大拇指关节包覆度与手腕硬质护筒长度。</div>
+              </div>
+            </div>
+
+            <div class="equip-card tilt-card fade-module" data-cat="limb" data-delay="130ms">
+              <div class="equip-img-box" data-lightbox-src="assets/equip-rapier-gloves.jpg" data-lightbox-caption="迅捷剑专用护手手套">
+                <img src="assets/equip-rapier-gloves.jpg" alt="迅捷剑手套" loading="lazy" decoding="async" data-placeholder="迅捷剑手套图" />
+                <span class="equip-level-badge lvl-rec">迅捷剑推荐</span>
+                <span class="equip-spec-pill">灵巧防护 / 防刺皮革</span>
+              </div>
+              <div class="equip-body">
+                <h3>迅捷剑轻中型防护手套</h3>
+                <p>迅捷剑自带杯形或笼形金属护手，因此对食指绕过横格（Fingering）的手部灵活性要求极高。通常选用带手指加厚衬垫或轻甲片的皮革/凯夫拉手套，兼顾手感与防擦伤。</p>
+                <div class="equip-tips">💡 选购要点：确保能轻松伸进迅捷剑护手内握持，并覆盖前臂袖口。</div>
+              </div>
+            </div>
+
+            <div class="equip-card tilt-card fade-module" data-cat="limb" data-delay="260ms">
+              <div class="equip-img-box is-portrait" data-lightbox-src="assets/equip-limbs.jpg" data-lightbox-caption="护肘、护前臂、护膝、击剑裤与护裆">
+                <img src="assets/equip-limbs.jpg" alt="四肢与下肢护具" loading="lazy" decoding="async" data-placeholder="四肢关节 &amp; 击剑裤图" />
+                <span class="equip-level-badge lvl-must">全装必备</span>
+                <span class="equip-spec-pill">护肘 / 护膝 / 护裆 / 350N裤</span>
+              </div>
+              <div class="equip-body">
+                <h3>关节与下肢全套防护</h3>
+                <p>包含硬壳护肘、护前臂、硬壳护膝/护胫、350N 以上防刺击剑裤以及男女必备的硬质护裆。完整保护手肘、膝盖等无肌肉缓冲的脆弱关节，让你在全力对抗时毫无顾虑。</p>
+                <div class="equip-tips">💡 选购要点：护膝/护肘绑带需牢固防滑，实战中不位移。</div>
+              </div>
+            </div>
+
+            <div class="equip-card tilt-card fade-module" data-cat="limb" data-delay="390ms">
+              <div class="equip-img-box is-product" data-lightbox-src="assets/equip-shoes.jpg" data-lightbox-caption="击剑训练鞋">
+                <img src="assets/equip-shoes.jpg" alt="击剑训练鞋" loading="lazy" decoding="async" data-placeholder="击剑训练鞋图" />
+                <span class="equip-level-badge lvl-rec">步法进阶推荐</span>
+                <span class="equip-spec-pill">稳定防滑 / 室内地垫专用</span>
+              </div>
+              <div class="equip-body">
+                <h3>击剑训练鞋</h3>
+                <p>剑术步法强调频繁的前后急停、弓步突刺与侧向变向。专业击剑鞋或低帮室内防滑运动鞋（如羽毛球鞋、排球鞋）具备出色的抓地力与鞋底侧向支撑，可有效预防崴脚并保护足弓。</p>
+                <div class="equip-tips">💡 选购要点：选择无痕防滑橡胶底，切勿穿厚底气垫跑鞋或硬底皮鞋上垫训练。</div>
+              </div>
+            </div>
+
+            <div class="equip-card tilt-card fade-module" data-cat="weapon" data-delay="0ms">
+              <div class="equip-img-box" data-lightbox-src="assets/equip-longsword.jpg" data-lightbox-caption="HEMA 训练钢长剑（Federschwert）">
+                <img src="assets/equip-longsword.jpg" alt="HEMA 训练长剑" data-placeholder="训练钢长剑图" />
+                <span class="equip-level-badge lvl-weapon">长剑核心兵刃</span>
+                <span class="equip-spec-pill">Federschwert / 安全弹性</span>
+              </div>
+              <div class="equip-body">
+                <h3>训练钢长剑（Federschwert）</h3>
+                <p>专为安全钢剑对练设计的钝刃弹性钢剑，具备加厚圆润或回弯剑尖（Rolled Tip），刺击时剑身可自然弯曲卸力，配重与重心还原历史长剑手感。</p>
+                <div class="equip-tips">💡 选购要点：购买前请先在 QQ 群咨询教练，确认剑身硬度与长度符合馆内及赛事安全标准。</div>
+              </div>
+            </div>
+
+            <div class="equip-card tilt-card fade-module" data-cat="weapon" data-delay="130ms">
+              <div class="equip-img-box" data-lightbox-src="assets/equip-rapier.jpg" data-lightbox-caption="HEMA 训练迅捷剑与招架匕首">
+                <img src="assets/equip-rapier.jpg" alt="HEMA 训练迅捷剑" data-placeholder="训练迅捷剑 &amp; 匕首图" />
+                <span class="equip-level-badge lvl-weapon">迅捷剑核心兵刃</span>
+                <span class="equip-spec-pill">杯形/笼形护手 + 安全护尖</span>
+              </div>
+              <div class="equip-body">
+                <h3>训练迅捷剑（Rapier）& 副手匕首</h3>
+                <p>用于黑虎迅捷剑与意大利迅捷剑训练，配杯形（Cup Hilt）或复杂笼形护手与高韧性弹性剑条，剑尖必须套牢橡胶或皮革安全保护帽。进阶后可搭配副手招架匕首。</p>
+                <div class="equip-tips">💡 选购要点：注意检查剑条弹性与护手贴合度，定期检查剑尖防刺保护帽磨损情况。</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="safety-box fade-module">
+            <h3>⚠️ 装备避坑与场馆安全红线</h3>
+            <div class="safety-list">
+              <div class="safety-item fade-module" data-delay="0ms">
+                <strong>1. 严禁未认证硬钢/影视道具下场</strong>
+                普通工艺品剑、未做弹力热处理的硬钢剑刺击时不弯曲，极易造成严重穿刺伤或断剑危险，禁止带入实战。
+              </div>
+              <div class="safety-item fade-module" data-delay="140ms">
+                <strong>2. 先咨询再下单，拒绝交学费</strong>
+                俱乐部老剑友对国内外主流装备品牌与国产高性价比工坊非常熟悉，下单前在群里问一声即可少走大量弯路。
+              </div>
+              <div class="safety-item fade-module" data-delay="280ms">
+                <strong>3. 钢剑日常除锈与检查</strong>
+                每次训练后擦干汗渍并薄涂防锈油；定期检查剑刃卷口、毛刺并用细砂纸/锉刀修平，爱护自己也保护对手。
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- =========================================================
+         页签 4：日常活动 (GALLERY · 馆内风采与汉服活动双分区分页图集)
+    ========================================================= -->
+    <main id="page-gallery" class="page-view">
+      <div class="subpage-banner">
+        <div class="container fade-module">
+          <div class="section-kicker">
+            <span class="diamond-dot"></span> DAILY ACTIVITIES <span class="diamond-dot"></span>
+          </div>
+          <h1>日常活动 · 实拍图集</h1>
+          <p>记录福建五兵馆内风采与汉服活动的精彩瞬间。（点击任意照片可全屏放大）</p>
+        </div>
+      </div>
+
+      <section>
+        <div class="container">
+          <div class="activity-tabs fade-module" role="tablist" aria-label="日常活动分区">
+            <button
+              type="button"
+              class="activity-tab active"
+              role="tab"
+              aria-selected="true"
+              data-gallery-section="venue"
+            >
+              <span>馆内风采</span>
+              <span class="activity-tab-count" data-section-count="venue"></span>
+            </button>
+            <button
+              type="button"
+              class="activity-tab"
+              role="tab"
+              aria-selected="false"
+              data-gallery-section="hanfu"
+            >
+              <span>汉服活动</span>
+              <span class="activity-tab-count" data-section-count="hanfu"></span>
+            </button>
+          </div>
+
+          <div class="photo-wall" id="photoWall" aria-live="polite"></div>
+
+          <nav class="gallery-pagination" id="galleryPagination" aria-label="图片分页导航"></nav>
+        </div>
+      </section>
+    </main>
+
+  </div>
+
+  <footer class="fade-module">
+    <div class="container">
+      <p style="font-family:var(--font-serif);font-size:17px;color:#e0e0ea;letter-spacing:3px;margin-bottom:8px;">
+        福建五兵 · FIVE WEAPONS MILITIA BARRACK
+      </p>
+      <p>© <span id="year"></span> 福建五兵 HEMA 俱乐部 · 福建省福州市金山浦上工业B区47号楼 · QQ群：644071300</p>
+    </div>
+  </footer>
+
+  <!-- 全屏照片灯箱 -->
+  <div id="lightbox">
+    <button id="lightbox-close" aria-label="关闭">×</button>
+    <img id="lightbox-img" src="" alt="" />
+    <div id="lightbox-caption"></div>
+  </div>
+
+  <div class="toast" id="toast">已复制 QQ 群号：644071300</div>
+
+</body>
 </html>
