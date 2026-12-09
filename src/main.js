@@ -1,3 +1,4 @@
+import { initBackgroundMusic } from './features/background-music.js';
 import { initClipboard } from './features/clipboard.js';
 import { initEquipmentFilter } from './features/equipment-filter.js';
 import { initGallery } from './features/gallery.js';
@@ -21,5 +22,6 @@ initTiltCards(isTouch);
 initImageFallbacks();
 initLightbox();
 initClipboard();
+initBackgroundMusic();
 initParticles(isTouch);
 playIntroSlash();

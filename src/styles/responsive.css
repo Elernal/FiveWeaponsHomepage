@@ -27,6 +27,11 @@
       .nav-tabs.open { display: flex; }
       .nav-tab { width: 100%; text-align: center; }
       .mobile-menu-btn { display: block; }
+      .site-controls { right: 14px; bottom: 14px; max-width: calc(100% - 28px); }
+      #replay-slash-btn { left: 14px; bottom: 14px; }
+      .music-player { --music-body: 141px; --music-side: 40px; --music-gap: 8px; }
+      .music-player-mute { width: 40px; height: 40px; }
+      .site-control { padding: 8px 14px; font-size: 12px; }
       .hanfu-grid, .perks-grid { grid-template-columns: 1fr; }
       .equip-grid, .bili-grid { grid-template-columns: 1fr; }
       .culture-codex-item { padding: 20px; gap: 22px; }

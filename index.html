@@ -35,7 +35,28 @@
     <canvas id="intro-canvas"></canvas>
   </div>
 
-  <button id="replay-slash-btn" title="重播开场白光剑气特效">⚔️ 重播斩屏</button>
+  <button class="site-control" type="button" id="replay-slash-btn" title="重播开场白光剑气特效">⚔️ 重播斩屏</button>
+  <div class="site-controls">
+    <div class="music-player is-expanded" id="background-music-player" role="group" aria-label="背景音乐：铁甲风鸣">
+      <button class="music-player-toggle" type="button" id="background-music-toggle" aria-label="播放音乐" title="播放音乐">
+        <svg class="music-icon music-icon-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8.5 5.8v12.4L18.2 12z" /></svg>
+        <svg class="music-icon music-icon-pause" viewBox="0 0 24 24" aria-hidden="true"><path d="M7.5 5.5h3v13h-3zM13.5 5.5h3v13h-3z" /></svg>
+      </button>
+      <div class="music-player-body">
+        <div class="music-player-meta">
+          <span class="music-player-title" title="铁甲风鸣">铁甲风鸣</span>
+          <span class="music-player-eq" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+          <span class="music-player-time" id="background-music-time" aria-hidden="true">0:00 / --:--</span>
+        </div>
+        <input class="music-player-seek" id="background-music-seek" type="range" min="0" max="0" value="0" aria-label="播放进度" disabled />
+      </div>
+      <button class="music-player-mute" type="button" id="background-music-mute" aria-label="静音" aria-pressed="false" title="静音">
+        <svg class="music-icon music-icon-volume" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5h3.6L12.5 5v14l-4.9-4.5H4z" /><path class="music-icon-stroke" d="M15.5 9a4.2 4.2 0 0 1 0 6M18 6.5a7.8 7.8 0 0 1 0 11" /></svg>
+        <svg class="music-icon music-icon-muted" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5h3.6L12.5 5v14l-4.9-4.5H4z" /><path class="music-icon-stroke" d="M15.5 9.5l5 5M20.5 9.5l-5 5" /></svg>
+      </button>
+    </div>
+  </div>
+  <audio id="background-music" src="assets/audio/background-music.m4a" preload="metadata" autoplay loop></audio>
 
   <div id="scroll-progress"></div>
   <canvas id="fx-canvas"></canvas>
