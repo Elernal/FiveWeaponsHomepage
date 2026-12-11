@@ -14,14 +14,14 @@ function formatTime(seconds) {
   return `${minutes}:${remainder}`;
 }
 
-export function initBackgroundMusic({ requireTrustedGesture = true } = {}) {
+export function initBackgroundMusic({ requireTrustedGesture = true, deferAutoPlay = false } = {}) {
   const audio = document.getElementById('background-music');
   const player = document.getElementById('background-music-player');
   const toggle = document.getElementById('background-music-toggle');
   const mute = document.getElementById('background-music-mute');
   const seek = document.getElementById('background-music-seek');
   const time = document.getElementById('background-music-time');
-  const expandInsteadOfToggle = initPlayerExpansion(player, audio);
+  const playerExpansion = initPlayerExpansion(player, audio, { deferInitialCollapse: deferAutoPlay });
   soundFx.attachBackgroundAudio(audio);
 
   let userPaused = false;
@@ -117,13 +117,23 @@ export function initBackgroundMusic({ requireTrustedGesture = true } = {}) {
    */
   function handleGestureUnlock(event) {
     if ((requireTrustedGesture && !event.isTrusted) || userPaused || audio.muted) return;
-    if (event.target instanceof Element && event.target.closest('#background-music-toggle, #background-music-mute')) {
+    if (event.target instanceof Element && event.target.closest('#background-music-toggle, #background-music-mute, #intro-curtain')) {
       return;
     }
     if (!audio.paused) {
       detachGestureUnlock();
       return;
     }
+    play({ ensureLoaded: true });
+  }
+
+  /**
+   * 供「轻触拔剑入阵」等显式用户手势直接同步起播，并重置播放器初次展示收起计时。
+   */
+  function playFromGesture() {
+    userPaused = false;
+    if (audio.muted) audio.muted = false;
+    playerExpansion.peek();
     play({ ensureLoaded: true, force: true });
   }
 
@@ -201,7 +211,7 @@ export function initBackgroundMusic({ requireTrustedGesture = true } = {}) {
     audio.muted = !audio.muted;
   });
   toggle.addEventListener('click', () => {
-    if (expandInsteadOfToggle()) return;
+    if (playerExpansion.expandInsteadOfToggle()) return;
     if (audio.paused) {
       userPaused = false;
       if (audio.muted) audio.muted = false;
@@ -213,16 +223,20 @@ export function initBackgroundMusic({ requireTrustedGesture = true } = {}) {
     }
   });
 
-  initWeixinBridgeHook();
-  tryAutoPlay();
-  if (audio.paused) attachGestureUnlock();
+  if (!deferAutoPlay) {
+    initWeixinBridgeHook();
+    tryAutoPlay();
+    if (audio.paused) attachGestureUnlock();
+  }
   updatePlayback();
   updateMute();
   updateProgress();
+
+  return { playFromGesture };
 }
 
 // 平时只露出菱形播放键；鼠标悬停、键盘聚焦或手机点按时展开完整面板。
-function initPlayerExpansion(player, audio) {
+function initPlayerExpansion(player, audio, { deferInitialCollapse = false } = {}) {
   let collapseTimer = 0;
   let lastInput = 'mouse';
 
@@ -274,14 +288,22 @@ function initPlayerExpansion(player, audio) {
     if (isExpanded() && !player.contains(event.target)) collapse();
   });
 
-  // 页面加载时先完整展示（HTML 自带 is-expanded），稍后自动收起。
-  scheduleCollapse(INITIAL_PEEK_DURATION);
+  // 页面加载时先完整展示（HTML 自带 is-expanded），稍后自动收起；等待微信入阵时等入阵后再计时收起。
+  if (!deferInitialCollapse) {
+    scheduleCollapse(INITIAL_PEEK_DURATION);
+  }
 
   // 手机收起态下：若正在播放，点菱形只展开避免误暂停；若当前处于暂停，点菱形同时展开并直接起播。
-  return function expandInsteadOfToggle() {
-    if (isExpanded() || lastInput !== 'touch') return false;
-    expand();
-    scheduleCollapse(TOUCH_IDLE_COLLAPSE_DELAY);
-    return !audio.paused;
+  return {
+    peek() {
+      expand();
+      scheduleCollapse(INITIAL_PEEK_DURATION);
+    },
+    expandInsteadOfToggle() {
+      if (isExpanded() || lastInput !== 'touch') return false;
+      expand();
+      scheduleCollapse(TOUCH_IDLE_COLLAPSE_DELAY);
+      return !audio.paused;
+    }
   };
 }

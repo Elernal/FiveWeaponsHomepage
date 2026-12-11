@@ -121,14 +121,80 @@
 
     /* 当 Canvas 接管正式 Logo 切片碎裂绘制时，隐藏静态 DOM 徽标避免重影 */
     #intro-curtain.canvas-stage .intro-emblem { opacity: 0; visibility: hidden; }
-    .intro-emblem { text-align: center; user-select: none; animation: emblemAppear 0.36s cubic-bezier(0.22, 1, 0.36, 1) forwards; }
-    @keyframes emblemAppear { from { opacity: 0; transform: scale(0.86); } to { opacity: 1; transform: scale(1); } }
+    .intro-emblem {
+      position: absolute; top: 46%; left: 50%; width: min(92vw, 460px);
+      transform: translate(-50%, -93px);
+      text-align: center; user-select: none;
+    }
     .intro-logo-mark {
-      width: 176px; height: 176px; margin: 0 auto 18px; object-fit: contain;
+      width: 186px; height: 186px; margin: 0 auto 24px; object-fit: contain;
       filter: drop-shadow(0 0 26px rgba(217, 35, 35, 0.52)) drop-shadow(0 0 12px rgba(255, 255, 255, 0.18));
+      transition: transform 0.35s ease, filter 0.35s ease;
     }
     .intro-title-cn { font-family: var(--font-serif); font-size: 26px; letter-spacing: 10px; color: #ffffff; margin-bottom: 6px; text-shadow: 0 0 18px rgba(255,255,255,0.4); }
     .intro-title-en { font-size: 11px; letter-spacing: 5px; color: #a8b2c4; }
+
+    /* 微信内置浏览器入阵轻触引导（点击后同步解锁剑鸣与配乐并触发三连碎徽斩） */
+    #intro-curtain.await-entry { cursor: pointer; }
+    #intro-curtain.await-entry .curtain-top { clip-path: none; }
+    #intro-curtain.await-entry .curtain-bottom { visibility: hidden; }
+    #intro-curtain.await-entry .intro-logo-mark {
+      animation: entryLogoBreath 2.6s ease-in-out infinite;
+    }
+    @keyframes entryLogoBreath {
+      0%, 100% {
+        transform: scale(1);
+        filter: drop-shadow(0 0 24px rgba(217, 35, 35, 0.52)) drop-shadow(0 0 10px rgba(255, 255, 255, 0.18));
+      }
+      50% {
+        transform: scale(1.03);
+        filter: drop-shadow(0 0 36px rgba(255, 59, 59, 0.78)) drop-shadow(0 0 18px rgba(229, 190, 83, 0.42));
+      }
+    }
+    .intro-entry-prompt {
+      position: absolute; left: 50%; bottom: 13vh; transform: translateX(-50%);
+      z-index: 8; width: max-content; max-width: 90vw; text-align: center;
+      pointer-events: none; user-select: none;
+      opacity: 0; visibility: hidden;
+      transition: opacity 0.25s ease, transform 0.25s ease, visibility 0.25s ease;
+    }
+    #intro-curtain.await-entry .intro-entry-prompt {
+      opacity: 1; visibility: visible;
+    }
+    .intro-entry-cta {
+      display: inline-flex; align-items: center; gap: 14px;
+      padding: 10px 22px; margin-bottom: 10px;
+      background: rgba(14, 14, 22, 0.76);
+      border: 1px solid rgba(229, 190, 83, 0.52);
+      box-shadow: 0 0 26px rgba(217, 35, 35, 0.28), inset 0 0 18px rgba(255, 255, 255, 0.05);
+      clip-path: polygon(10px 0, 100% 0, 100% calc(100% - 10px), calc(100% - 10px) 100%, 0 100%, 0 10px);
+      animation: entryPromptPulse 2.2s ease-in-out infinite;
+    }
+    @keyframes entryPromptPulse {
+      0%, 100% { border-color: rgba(229, 190, 83, 0.42); box-shadow: 0 0 20px rgba(217, 35, 35, 0.24); }
+      50% { border-color: rgba(255, 240, 200, 0.88); box-shadow: 0 0 32px rgba(255, 59, 59, 0.52), 0 0 14px rgba(229, 190, 83, 0.35); }
+    }
+    .intro-entry-line {
+      width: 22px; height: 1px;
+      background: linear-gradient(90deg, transparent, var(--gold-accent), transparent);
+    }
+    .intro-entry-cn {
+      font-family: var(--font-serif); font-size: 16px; font-weight: 700;
+      letter-spacing: 5px; color: #fff8ea;
+      text-shadow: 0 0 14px rgba(229, 190, 83, 0.5);
+    }
+    .intro-entry-sub {
+      font-size: 11px; letter-spacing: 2.5px; color: rgba(208, 216, 232, 0.78);
+    }
+    @media (max-width: 599px) {
+      .intro-emblem { transform: translate(-50%, -74px); }
+      .intro-logo-mark { width: 148px; height: 148px; margin-bottom: 18px; }
+      .intro-title-cn { font-size: 22px; letter-spacing: 8px; }
+      .intro-title-en { font-size: 10px; letter-spacing: 3.5px; }
+      .intro-entry-cn { font-size: 14px; letter-spacing: 3.5px; }
+      .intro-entry-line { width: 14px; }
+      .intro-entry-sub { font-size: 10px; letter-spacing: 1.8px; }
+    }
     #intro-canvas { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 6; }
 
     /* 全屏粒子、进度条和全站控制按钮 */

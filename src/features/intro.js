@@ -188,6 +188,94 @@ function drawFallbackLogo(sctx, size) {
 
 let introTimers = [];
 let introRAF = null;
+let cleanupEntryGate = null;
+
+/**
+ * 判断是否需要启用「轻触拔剑入阵」门扉：
+ * - 仅手机端（含手机微信、iOS Safari、安卓各浏览器及鸿蒙手机）启用，彻底解决移动端禁音策略
+ * - 电脑端（含 PC / Mac 浏览器与桌面端微信）不加门扉，保持直接进站
+ * - 桌面端本地调试仍可通过 ?gate=1 / ?wechat=1 预览，?gate=0 强制关闭
+ */
+export function shouldUseEntryGate({
+  userAgent = typeof navigator !== 'undefined' ? navigator.userAgent : '',
+  search = typeof location !== 'undefined' ? location.search : '',
+  maxTouchPoints = typeof navigator !== 'undefined' ? navigator.maxTouchPoints : 0,
+  viewportWidth = typeof window !== 'undefined' ? window.innerWidth : 1280
+} = {}) {
+  const params = new URLSearchParams(search);
+  if (params.get('gate') === '0' || params.get('wechat') === '0' || params.get('entry') === 'auto') {
+    return false;
+  }
+  if (params.get('gate') === '1' || params.get('wechat') === '1' || params.get('entry') === 'gate') {
+    return true;
+  }
+  if (/Android|iPhone|iPod|Mobile|HarmonyOS/i.test(userAgent)) return true;
+  return maxTouchPoints > 0 && viewportWidth <= 768;
+}
+
+/**
+ * 微信入阵等待态：展示居中正式 Logo 与「轻触屏幕 · 拔剑入阵」提示，
+ * 首次轻触屏幕后在同一个用户手势栈内同步解锁背景音乐 + 播放三连破阵碎徽斩与剑鸣。
+ */
+export function initIntroGate({ onEnter } = {}) {
+  if (cleanupEntryGate) cleanupEntryGate();
+
+  const curtain = document.getElementById('intro-curtain');
+  const prompt = document.getElementById('intro-entry-prompt');
+  if (!curtain) return () => {};
+
+  introTimers.forEach(clearTimeout);
+  introTimers = [];
+  if (introRAF) cancelAnimationFrame(introRAF);
+
+  curtain.className = 'mode-shatter await-entry';
+  curtain.dataset.slashMode = 'await-entry';
+  curtain.setAttribute('role', 'button');
+  curtain.setAttribute('tabindex', '0');
+  curtain.setAttribute('aria-label', '轻触屏幕，拔剑入阵并开启背景音乐');
+  if (prompt) prompt.setAttribute('aria-hidden', 'false');
+
+  let entered = false;
+
+  function cleanup() {
+    curtain.removeEventListener('touchend', handleTouchEnd);
+    curtain.removeEventListener('click', handleEnter);
+    curtain.removeEventListener('keydown', handleKeyDown);
+    curtain.removeAttribute('role');
+    curtain.removeAttribute('tabindex');
+    curtain.removeAttribute('aria-label');
+    if (prompt) prompt.setAttribute('aria-hidden', 'true');
+    if (cleanupEntryGate === cleanup) cleanupEntryGate = null;
+  }
+
+  function handleEnter() {
+    if (entered) return;
+    entered = true;
+    cleanup();
+    if (typeof onEnter === 'function') onEnter();
+    playIntroSlash({ initial: false, skipEnterEase: true });
+  }
+
+  function handleTouchEnd(event) {
+    if (entered) return;
+    if (event.cancelable) event.preventDefault();
+    handleEnter();
+  }
+
+  function handleKeyDown(event) {
+    if (event.key === 'Enter' || event.key === ' ') {
+      event.preventDefault();
+      handleEnter();
+    }
+  }
+
+  curtain.addEventListener('touchend', handleTouchEnd, { passive: false });
+  curtain.addEventListener('click', handleEnter);
+  curtain.addEventListener('keydown', handleKeyDown);
+  cleanupEntryGate = cleanup;
+
+  return cleanup;
+}
 
 function createShard(poly, inherited = {}) {
   const metrics = computePolygonMetrics(poly);
@@ -215,7 +303,9 @@ function createShard(poly, inherited = {}) {
 
 export function playIntroSlash(options = {}) {
   const allowAudioUnlock = !(options && typeof options === 'object' && options.initial);
+  const skipEnterEase = Boolean(options && typeof options === 'object' && options.skipEnterEase);
 
+  if (cleanupEntryGate) cleanupEntryGate();
   introTimers.forEach(clearTimeout);
   introTimers = [];
   if (introRAF) cancelAnimationFrame(introRAF);
@@ -594,7 +684,7 @@ export function playIntroSlash(options = {}) {
   function drawTitleAndCallout(elapsed) {
     // 1. 徽标下方标题（在第三击震碎时优雅上淡消散）
     let titleAlpha = 1;
-    if (elapsed < 260) titleAlpha = elapsed / 260;
+    if (!skipEnterEase && elapsed < 260) titleAlpha = elapsed / 260;
     else if (elapsed > 840) titleAlpha = Math.max(0, 1 - (elapsed - 840) / 220);
 
     if (titleAlpha > 0.01) {
@@ -694,8 +784,8 @@ export function playIntroSlash(options = {}) {
       triggerCurtainShake(true);
     }
 
-    // 徽标入场缓动
-    const enterT = Math.min(1, elapsed / 260);
+    // 徽标入场缓动（从微信入阵门扉衔接时直接保持 1.0 尺寸零跳动）
+    const enterT = skipEnterEase ? 1 : Math.min(1, elapsed / 260);
     const introEase = 1 - Math.pow(1 - enterT, 3);
     const introScale = 0.84 + 0.16 * introEase;
     const introAlpha = introEase;

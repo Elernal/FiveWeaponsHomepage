@@ -129,7 +129,7 @@ export function initParticles(isTouch) {
 
   const sparks = [];
   window.addEventListener('click', (e) => {
-    if (e.target instanceof Element && e.target.closest('[data-page], #replay-slash-btn, #background-music-player')) return;
+    if (e.target instanceof Element && e.target.closest('[data-page], #replay-slash-btn, #background-music-player, #intro-curtain')) return;
     const sparkPalette = targetTheme.sparks;
     for (let i = 0; i < 16; i++) {
       const angle = Math.random() * Math.PI * 2, speed = Math.random() * 6.5 + 2.2, r = Math.random();
