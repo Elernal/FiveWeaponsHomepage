@@ -34,6 +34,7 @@ export function initNavigation(reveal) {
     progress.style.width = '0%';
 
     if (addHistory && pageFromHash() !== page) history.pushState({ pageId: page }, '', `#${page}`);
+    window.dispatchEvent(new CustomEvent('fiveweapons:pagechange', { detail: { page } }));
   }
 
   for (const link of document.querySelectorAll('[data-page]')) {

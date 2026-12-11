@@ -60,20 +60,28 @@
     .fade-module.reveal-instant { transition: none !important; }
 
     /* =========================================
-       开场白光剑气斜斩特效 (White Blade Slash)
+       开场三连剑气碎徽斩屏特效 (Tri-Strike Shatter)
     ========================================= */
     #intro-curtain {
       position: fixed; inset: 0; z-index: 99999;
       pointer-events: all; overflow: hidden; background: transparent;
     }
+    #intro-curtain.split { pointer-events: none; }
     #intro-curtain.done { display: none; }
-    #intro-curtain.shake { animation: introShake 0.22s linear; }
+    #intro-curtain.shake { animation: introShake 0.2s linear; }
+    #intro-curtain.shake-light { animation: introShakeLight 0.14s linear; }
     @keyframes introShake {
       0% { transform: translate(0, 0); }
-      20% { transform: translate(-6px, 4px); }
-      40% { transform: translate(6px, -4px); }
-      60% { transform: translate(-4px, -2px); }
-      80% { transform: translate(3px, 2px); }
+      20% { transform: translate(-7px, 5px); }
+      40% { transform: translate(7px, -5px); }
+      60% { transform: translate(-5px, -3px); }
+      80% { transform: translate(4px, 2px); }
+      100% { transform: translate(0, 0); }
+    }
+    @keyframes introShakeLight {
+      0% { transform: translate(0, 0); }
+      25% { transform: translate(-4px, 2px); }
+      55% { transform: translate(4px, -2px); }
       100% { transform: translate(0, 0); }
     }
     .intro-flash {
@@ -81,39 +89,44 @@
       background: radial-gradient(circle at 50% 50%, #ffffff 0%, rgba(215, 240, 255, 0.85) 55%, rgba(255,255,255,0.4) 100%);
       opacity: 0; pointer-events: none; z-index: 10;
     }
-    #intro-curtain.flashing .intro-flash { animation: bladeFlash 0.32s ease-out forwards; }
+    #intro-curtain.flashing .intro-flash { animation: bladeFlash 0.34s ease-out forwards; }
     @keyframes bladeFlash { 0% { opacity: 0.72; } 100% { opacity: 0; } }
 
     .curtain-piece {
       position: absolute; inset: 0;
-      background: radial-gradient(circle at 50% 50%, #15151e 0%, #07070a 68%, #040406 100%);
+      background: radial-gradient(circle at 50% 46%, #181822 0%, #08080c 66%, #040406 100%);
       will-change: transform, opacity;
       transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.65s ease;
       display: flex; align-items: center; justify-content: center;
     }
-    .curtain-top { clip-path: polygon(0 0, 100% 0, 100% 28.1%, 0 72.1%); z-index: 2; }
-    .curtain-bottom { clip-path: polygon(0 71.9%, 100% 27.9%, 100% 100%, 0 100%); z-index: 2; }
+    .curtain-top { clip-path: polygon(0 0, 100% 0, 100% 46.15%, 0 46.15%); z-index: 2; }
+    .curtain-bottom { clip-path: polygon(0 45.85%, 100% 45.85%, 100% 100%, 0 100%); z-index: 2; }
 
-    #intro-curtain.slip .curtain-top { transform: translate(18px, -8px); filter: drop-shadow(0 0 14px rgba(255,255,255,0.85)); }
-    #intro-curtain.slip .curtain-bottom { transform: translate(-18px, 8px); filter: drop-shadow(0 0 14px rgba(255,255,255,0.85)); }
+    #intro-curtain.slip .curtain-top {
+      transform: translateY(-14px);
+      filter: drop-shadow(0 0 18px rgba(205, 240, 255, 0.92));
+    }
+    #intro-curtain.slip .curtain-bottom {
+      transform: translateY(14px);
+      filter: drop-shadow(0 0 18px rgba(205, 240, 255, 0.92));
+    }
     #intro-curtain.split .curtain-top {
-      transition: transform 0.72s cubic-bezier(0.77, 0, 0.175, 1), opacity 0.55s ease 0.15s;
-      transform: translate(22%, -105%); opacity: 0;
+      transition: transform 0.72s cubic-bezier(0.77, 0, 0.175, 1), opacity 0.52s ease 0.12s;
+      transform: translateY(-108%); opacity: 0;
     }
     #intro-curtain.split .curtain-bottom {
-      transition: transform 0.72s cubic-bezier(0.77, 0, 0.175, 1), opacity 0.55s ease 0.15s;
-      transform: translate(-22%, 105%); opacity: 0;
+      transition: transform 0.72s cubic-bezier(0.77, 0, 0.175, 1), opacity 0.52s ease 0.12s;
+      transform: translateY(108%); opacity: 0;
     }
-    .intro-emblem { text-align: center; user-select: none; animation: emblemAppear 0.45s cubic-bezier(0.22, 1, 0.36, 1) forwards; }
-    @keyframes emblemAppear { from { opacity: 0; transform: scale(0.82); } to { opacity: 1; transform: scale(1); } }
-    .intro-diamond {
-      width: 106px; height: 106px; margin: 0 auto 22px;
-      background: linear-gradient(135deg, #d92323, #8b0f0f);
-      border: 3px solid #ffffff;
-      box-shadow: 0 0 36px rgba(255, 255, 255, 0.25), 0 0 50px rgba(217, 35, 35, 0.65);
-      transform: rotate(45deg); display: flex; align-items: center; justify-content: center;
+
+    /* 当 Canvas 接管正式 Logo 切片碎裂绘制时，隐藏静态 DOM 徽标避免重影 */
+    #intro-curtain.canvas-stage .intro-emblem { opacity: 0; visibility: hidden; }
+    .intro-emblem { text-align: center; user-select: none; animation: emblemAppear 0.36s cubic-bezier(0.22, 1, 0.36, 1) forwards; }
+    @keyframes emblemAppear { from { opacity: 0; transform: scale(0.86); } to { opacity: 1; transform: scale(1); } }
+    .intro-logo-mark {
+      width: 176px; height: 176px; margin: 0 auto 18px; object-fit: contain;
+      filter: drop-shadow(0 0 26px rgba(217, 35, 35, 0.52)) drop-shadow(0 0 12px rgba(255, 255, 255, 0.18));
     }
-    .intro-diamond span { transform: rotate(-45deg); font-family: var(--font-serif); font-size: 52px; font-weight: 900; color: #fff; text-shadow: 0 4px 12px rgba(0,0,0,0.65); }
     .intro-title-cn { font-family: var(--font-serif); font-size: 26px; letter-spacing: 10px; color: #ffffff; margin-bottom: 6px; text-shadow: 0 0 18px rgba(255,255,255,0.4); }
     .intro-title-en { font-size: 11px; letter-spacing: 5px; color: #a8b2c4; }
     #intro-canvas { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 6; }
