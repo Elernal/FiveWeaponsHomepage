@@ -2,9 +2,10 @@ import { soundFx } from './sound-fx.js';
 
 const HOVER_COLLAPSE_DELAY = 320;
 const TOUCH_IDLE_COLLAPSE_DELAY = 4000;
-// 开场斩击约 1.8 秒结束，之后再完整展示约 2.8 秒，提示访客这里有音乐。
+// 开场斩击约 2 秒结束，之后再完整展示约 2.6 秒，提示访客这里有音乐。
 const INITIAL_PEEK_DURATION = 4600;
 const VOLUME_WHEEL_STEP = 0.06;
+const GESTURE_UNLOCK_EVENTS = ['touchstart', 'touchend', 'pointerdown', 'click', 'keydown'];
 
 function formatTime(seconds) {
   const wholeSeconds = Math.floor(seconds);
@@ -13,15 +14,20 @@ function formatTime(seconds) {
   return `${minutes}:${remainder}`;
 }
 
-export function initBackgroundMusic() {
+export function initBackgroundMusic({ requireTrustedGesture = true } = {}) {
   const audio = document.getElementById('background-music');
   const player = document.getElementById('background-music-player');
   const toggle = document.getElementById('background-music-toggle');
   const mute = document.getElementById('background-music-mute');
   const seek = document.getElementById('background-music-seek');
   const time = document.getElementById('background-music-time');
-  const expandInsteadOfToggle = initPlayerExpansion(player);
+  const expandInsteadOfToggle = initPlayerExpansion(player, audio);
   soundFx.attachBackgroundAudio(audio);
+
+  let userPaused = false;
+  let unlockListenersAttached = false;
+  let playAttemptInFlight = false;
+  let hasRequestedLoad = false;
 
   function updatePlayback() {
     const label = audio.paused ? '播放音乐' : '暂停音乐';
@@ -51,24 +57,128 @@ export function initBackgroundMusic() {
     time.textContent = `${position} / ${duration}`;
   }
 
-  function play() {
-    audio.play().catch(updatePlayback);
+  function detachGestureUnlock() {
+    if (!unlockListenersAttached) return;
+    unlockListenersAttached = false;
+    for (const type of GESTURE_UNLOCK_EVENTS) {
+      document.removeEventListener(type, handleGestureUnlock, true);
+    }
   }
 
-  function playOnFirstClick(event) {
-    if (!event.isTrusted) return;
-    document.removeEventListener('click', playOnFirstClick);
-    if (audio.paused) play();
+  function attachGestureUnlock() {
+    if (unlockListenersAttached || userPaused || !audio.paused) return;
+    unlockListenersAttached = true;
+    for (const type of GESTURE_UNLOCK_EVENTS) {
+      document.addEventListener(type, handleGestureUnlock, { capture: true, passive: true });
+    }
+  }
+
+  function play({ ensureLoaded = false, force = false } = {}) {
+    if (!force && playAttemptInFlight) return;
+    if (ensureLoaded && !hasRequestedLoad && audio.readyState === 0 && typeof audio.load === 'function') {
+      hasRequestedLoad = true;
+      try { audio.load(); } catch {}
+    }
+
+    playAttemptInFlight = true;
+    let result;
+    try {
+      result = audio.play();
+    } catch {
+      playAttemptInFlight = false;
+      updatePlayback();
+      return;
+    }
+
+    if (result && typeof result.then === 'function') {
+      result.then(() => {
+        playAttemptInFlight = false;
+        detachGestureUnlock();
+        updatePlayback();
+      }, () => {
+        playAttemptInFlight = false;
+        updatePlayback();
+        if (!userPaused) attachGestureUnlock();
+      });
+    } else {
+      playAttemptInFlight = false;
+      if (!audio.paused) detachGestureUnlock();
+      updatePlayback();
+    }
+  }
+
+  function tryAutoPlay({ ensureLoaded = false, force = false } = {}) {
+    if (userPaused || audio.muted || !audio.paused) return;
+    play({ ensureLoaded, force });
+  }
+
+  /**
+   * 仅在 audio.play() 真正成功后才解绑；避免安卓微信 XWeb 拦截 touchstart 后把后续 touchend/click 一并误解绑。
+   */
+  function handleGestureUnlock(event) {
+    if ((requireTrustedGesture && !event.isTrusted) || userPaused || audio.muted) return;
+    if (event.target instanceof Element && event.target.closest('#background-music-toggle, #background-music-mute')) {
+      return;
+    }
+    if (!audio.paused) {
+      detachGestureUnlock();
+      return;
+    }
+    play({ ensureLoaded: true, force: true });
+  }
+
+  /**
+   * 微信内置浏览器自动播放通道：
+   * 通过 WeixinJSBridgeReady 与 getNetworkType 回调放行音频播放（对 iOS 微信与部分安卓微信有效）。
+   */
+  function triggerWeixinAutoPlay() {
+    if (userPaused || audio.muted || !audio.paused) return;
+    const bridge = window.WeixinJSBridge;
+    if (bridge && typeof bridge.invoke === 'function') {
+      try {
+        bridge.invoke('getNetworkType', {}, () => {
+          tryAutoPlay({ ensureLoaded: true, force: true });
+        });
+      } catch {}
+    }
+    tryAutoPlay({ ensureLoaded: true, force: true });
+  }
+
+  function initWeixinBridgeHook() {
+    if (typeof window.WeixinJSBridge !== 'undefined') {
+      triggerWeixinAutoPlay();
+      return;
+    }
+    document.addEventListener('WeixinJSBridgeReady', triggerWeixinAutoPlay, { once: true });
+    document.addEventListener('YixinJSBridgeReady', triggerWeixinAutoPlay, { once: true });
   }
 
   audio.addEventListener('play', () => {
-    document.removeEventListener('click', playOnFirstClick);
+    userPaused = false;
+    detachGestureUnlock();
+    updatePlayback();
+  });
+  audio.addEventListener('playing', () => {
+    detachGestureUnlock();
     updatePlayback();
   });
   audio.addEventListener('pause', updatePlayback);
   audio.addEventListener('volumechange', updateMute);
   audio.addEventListener('durationchange', updateProgress);
   audio.addEventListener('timeupdate', updateProgress);
+  audio.addEventListener('canplay', () => {
+    // 微信刚就绪时若音频尚未缓冲完，待 canplay 就绪再补播一次
+    if (typeof window.WeixinJSBridge !== 'undefined') {
+      tryAutoPlay();
+    }
+  }, { once: true });
+
+  document.addEventListener('visibilitychange', () => {
+    if (document.visibilityState === 'visible') {
+      tryAutoPlay();
+    }
+  });
+
   seek.addEventListener('input', () => {
     audio.currentTime = Math.min(seek.valueAsNumber, audio.duration);
     updateProgress();
@@ -92,19 +202,27 @@ export function initBackgroundMusic() {
   });
   toggle.addEventListener('click', () => {
     if (expandInsteadOfToggle()) return;
-    document.removeEventListener('click', playOnFirstClick);
-    if (audio.paused) play();
-    else audio.pause();
+    if (audio.paused) {
+      userPaused = false;
+      if (audio.muted) audio.muted = false;
+      play({ ensureLoaded: true, force: true });
+    } else {
+      userPaused = true;
+      detachGestureUnlock();
+      audio.pause();
+    }
   });
 
-  if (audio.paused) document.addEventListener('click', playOnFirstClick);
+  initWeixinBridgeHook();
+  tryAutoPlay();
+  if (audio.paused) attachGestureUnlock();
   updatePlayback();
   updateMute();
   updateProgress();
 }
 
 // 平时只露出菱形播放键；鼠标悬停、键盘聚焦或手机点按时展开完整面板。
-function initPlayerExpansion(player) {
+function initPlayerExpansion(player, audio) {
   let collapseTimer = 0;
   let lastInput = 'mouse';
 
@@ -159,11 +277,11 @@ function initPlayerExpansion(player) {
   // 页面加载时先完整展示（HTML 自带 is-expanded），稍后自动收起。
   scheduleCollapse(INITIAL_PEEK_DURATION);
 
-  // 手机上收起时点菱形只展开，不切换播放，避免误触。
+  // 手机收起态下：若正在播放，点菱形只展开避免误暂停；若当前处于暂停，点菱形同时展开并直接起播。
   return function expandInsteadOfToggle() {
     if (isExpanded() || lastInput !== 'touch') return false;
     expand();
     scheduleCollapse(TOUCH_IDLE_COLLAPSE_DELAY);
-    return true;
+    return !audio.paused;
   };
 }
