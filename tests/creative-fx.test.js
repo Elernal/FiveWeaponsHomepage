@@ -10,7 +10,6 @@ import {
 import { initNavigation } from '../src/features/navigation.js';
 import { initParticles, lerpThemePalette, PARTICLE_THEMES } from '../src/features/particles.js';
 import { createReveal } from '../src/features/reveal.js';
-import { soundFx, THEME_SCALES } from '../src/features/sound-fx.js';
 
 function mountFullDom() {
   const template = readFileSync('index.html', 'utf8');
@@ -46,14 +45,16 @@ function stubCanvas2d() {
     strokeText: vi.fn(),
     measureText: vi.fn(() => ({ width: 120 }))
   };
-  return vi.spyOn(HTMLCanvasElement.prototype, 'getContext').mockReturnValue(ctx);
+  return {
+    ctx,
+    spy: vi.spyOn(HTMLCanvasElement.prototype, 'getContext').mockReturnValue(ctx)
+  };
 }
 
 afterEach(() => {
   vi.restoreAllMocks();
   vi.unstubAllGlobals();
   vi.useRealTimers();
-  soundFx.attachBackgroundAudio(null);
 });
 
 test('三连斩多边形裁剪将正式徽标精准切分为 2 -> 4 -> 8 块并保持总面积守恒', () => {
@@ -114,15 +115,19 @@ test('开场帷幕使用正式 Logo 且三连碎徽斩支持中途打断重播�
   expect(curtain.classList.contains('done')).toBe(true);
 });
 
-test('火星画布主题插值平滑过渡，导航切换触发变调且跳过导航点击爆发', () => {
+test('火星画布主题插值平滑过渡，导航切换触发变调且跳过导航点击火星爆发', () => {
   mountFullDom();
-  stubCanvas2d();
+  const { ctx } = stubCanvas2d();
+  let frameCallback = null;
   vi.stubGlobal('IntersectionObserver', class {
     observe() {}
     unobserve() {}
     disconnect() {}
   });
-  vi.stubGlobal('requestAnimationFrame', vi.fn(() => 1));
+  vi.stubGlobal('requestAnimationFrame', vi.fn((cb) => {
+    frameCallback = cb;
+    return 1;
+  }));
   vi.spyOn(window, 'scrollTo').mockImplementation(() => {});
 
   const current = {
@@ -135,87 +140,21 @@ test('火星画布主题插值平滑过渡，导航切换触发变调且跳过�
   expect(current.embers[0][0]).toBeLessThan(before[0]);
   expect(current.embers[0][2]).toBeGreaterThan(before[2]);
 
-  const sparkSpy = vi.spyOn(soundFx, 'playSparkClick');
   const pageEvents = [];
   window.addEventListener('fiveweapons:pagechange', (event) => pageEvents.push(event.detail.page));
 
   initNavigation(createReveal());
   initParticles(false);
 
-  // 点击导航页签：切换主题事件，不触发点击火星音效
+  // 点击导航页签：切换主题事件，不触发点击火星爆发（不产生 stroke）
+  ctx.stroke.mockClear();
   document.querySelector('.nav-tab[data-page="culture"]').click();
+  frameCallback();
   expect(pageEvents.at(-1)).toBe('culture');
-  expect(sparkSpy).not.toHaveBeenCalled();
+  expect(ctx.stroke).not.toHaveBeenCalled();
 
-  // 点击正文空白区域：触发火星与当前页签调式音效
+  // 点击正文空白区域：触发点击火星线条绘制
   document.getElementById('page-culture').click();
-  expect(sparkSpy).toHaveBeenCalledTimes(1);
-  expect(sparkSpy.mock.calls[0][1]).toBe('culture');
-});
-
-test('Web Audio 声景引擎遵循静音状态并具备全页签调式映射与音量边界保护', () => {
-  expect(Object.keys(THEME_SCALES).sort()).toEqual(['culture', 'equipment', 'gallery', 'home']);
-
-  const mockAudio = { muted: true, volume: 0.8, paused: true };
-  soundFx.attachBackgroundAudio(mockAudio);
-  expect(soundFx.isMuted()).toBe(true);
-  expect(soundFx.playBladeSlash('shatter')).toBe(false);
-  expect(soundFx.playSparkClick(0.5, 'home')).toBe(false);
-
-  expect(soundFx.setBaseMusicVolume(1.5)).toBe(1);
-  expect(soundFx.setBaseMusicVolume(-0.2)).toBe(0);
-  expect(soundFx.setBaseMusicVolume(0.65)).toBe(0.65);
-  expect(mockAudio.volume).toBe(0.65);
-});
-
-test('电脑端首次自动开场（allowUnlock=false）在浏览器允许自动播时主动唤醒并播放剑鸣', () => {
-  const startSpy = vi.fn();
-  const makeParam = () => ({
-    value: 0,
-    setValueAtTime: vi.fn(),
-    linearRampToValueAtTime: vi.fn(),
-    exponentialRampToValueAtTime: vi.fn(),
-    cancelScheduledValues: vi.fn()
-  });
-  const makeNode = () => ({
-    connect: vi.fn(),
-    disconnect: vi.fn(),
-    gain: makeParam(),
-    frequency: makeParam(),
-    Q: makeParam(),
-    pan: makeParam(),
-    threshold: makeParam(),
-    knee: makeParam(),
-    ratio: makeParam(),
-    attack: makeParam(),
-    release: makeParam(),
-    start: startSpy,
-    stop: vi.fn()
-  });
-  class MockAudioContext {
-    constructor() {
-      this.state = 'running';
-      this.currentTime = 0;
-      this.sampleRate = 44100;
-      this.destination = makeNode();
-    }
-    createGain() { return makeNode(); }
-    createBiquadFilter() { return makeNode(); }
-    createWaveShaper() { return makeNode(); }
-    createDynamicsCompressor() { return makeNode(); }
-    createConvolver() { return makeNode(); }
-    createStereoPanner() { return makeNode(); }
-    createOscillator() { return makeNode(); }
-    createBufferSource() { return makeNode(); }
-    createBuffer(channels, length) {
-      return { getChannelData: () => new Float32Array(length) };
-    }
-    resume() { return Promise.resolve(); }
-  }
-
-  vi.stubGlobal('AudioContext', MockAudioContext);
-  soundFx.attachBackgroundAudio({ muted: false, volume: 1, paused: true });
-
-  expect(soundFx.playBladeSlash('shatter', { allowUnlock: false })).toBe(true);
-  expect(startSpy).toHaveBeenCalled();
+  frameCallback();
+  expect(ctx.stroke).toHaveBeenCalled();
 });

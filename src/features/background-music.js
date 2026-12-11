@@ -1,5 +1,3 @@
-import { soundFx } from './sound-fx.js';
-
 const HOVER_COLLAPSE_DELAY = 320;
 const TOUCH_IDLE_COLLAPSE_DELAY = 4000;
 // 开场斩击约 2 秒结束，之后再完整展示约 2.6 秒，提示访客这里有音乐。
@@ -22,7 +20,6 @@ export function initBackgroundMusic({ requireTrustedGesture = true, deferAutoPla
   const seek = document.getElementById('background-music-seek');
   const time = document.getElementById('background-music-time');
   const playerExpansion = initPlayerExpansion(player, audio, { deferInitialCollapse: deferAutoPlay });
-  soundFx.attachBackgroundAudio(audio);
 
   let userPaused = false;
   let unlockListenersAttached = false;
@@ -198,7 +195,9 @@ export function initBackgroundMusic({ requireTrustedGesture = true, deferAutoPla
     if (!player.classList.contains('is-expanded')) return;
     event.preventDefault();
     const delta = event.deltaY < 0 ? VOLUME_WHEEL_STEP : -VOLUME_WHEEL_STEP;
-    const nextVolume = soundFx.setBaseMusicVolume(soundFx.getBaseMusicVolume() + delta);
+    const currentVolume = Number.isFinite(audio.volume) ? audio.volume : 1;
+    const nextVolume = Math.max(0, Math.min(1, currentVolume + delta));
+    audio.volume = nextVolume;
     if (nextVolume > 0 && audio.muted) audio.muted = false;
     const pct = Math.round(nextVolume * 100);
     mute.title = audio.muted ? '取消静音' : `静音（滚轮调音：${pct}%）`;

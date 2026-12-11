@@ -1,5 +1,3 @@
-import { soundFx } from './sound-fx.js';
-
 const EPS = 1e-5;
 const MIN_SHARD_AREA = 60;
 
@@ -214,8 +212,8 @@ export function shouldUseEntryGate({
 }
 
 /**
- * 微信入阵等待态：展示居中正式 Logo 与「轻触屏幕 · 拔剑入阵」提示，
- * 首次轻触屏幕后在同一个用户手势栈内同步解锁背景音乐 + 播放三连破阵碎徽斩与剑鸣。
+ * 手机端入阵等待态：展示居中正式 Logo 与「轻触屏幕 · 拔剑入阵」提示，
+ * 首次轻触屏幕后在同一个用户手势栈内同步解锁背景音乐并播放三连破阵碎徽斩。
  */
 export function initIntroGate({ onEnter } = {}) {
   if (cleanupEntryGate) cleanupEntryGate();
@@ -302,16 +300,12 @@ function createShard(poly, inherited = {}) {
 }
 
 export function playIntroSlash(options = {}) {
-  const allowAudioUnlock = !(options && typeof options === 'object' && options.initial);
   const skipEnterEase = Boolean(options && typeof options === 'object' && options.skipEnterEase);
 
   if (cleanupEntryGate) cleanupEntryGate();
   introTimers.forEach(clearTimeout);
   introTimers = [];
   if (introRAF) cancelAnimationFrame(introRAF);
-
-  // 在用户点击栈内同步调度三连破阵碎徽音效
-  soundFx.playBladeSlash('shatter', { allowUnlock: allowAudioUnlock });
 
   const curtain = document.getElementById('intro-curtain');
   const canvas = document.getElementById('intro-canvas');

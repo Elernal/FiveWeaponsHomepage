@@ -1,5 +1,3 @@
-import { soundFx } from './sound-fx.js';
-
 /**
  * 各页签全站火星画布的色温氛围配置（沿用同一画布与粒子循环，平滑呼吸过渡）。
  */
@@ -93,13 +91,11 @@ export function initParticles(isTouch) {
   resize();
   window.addEventListener('resize', resize);
 
-  let activeThemeName = detectActivePage();
-  let targetTheme = PARTICLE_THEMES[activeThemeName] || PARTICLE_THEMES.home;
+  let targetTheme = PARTICLE_THEMES[detectActivePage()] || PARTICLE_THEMES.home;
   const livePalette = clonePalette(targetTheme);
 
   function setTheme(pageName) {
     const nextKey = PARTICLE_THEMES[pageName] ? pageName : 'home';
-    activeThemeName = nextKey;
     targetTheme = PARTICLE_THEMES[nextKey];
   }
 
@@ -139,7 +135,6 @@ export function initParticles(isTouch) {
         color: r > 0.45 ? sparkPalette[0] : (r > 0.2 ? sparkPalette[1] : sparkPalette[2])
       });
     }
-    soundFx.playSparkClick(e.clientX / Math.max(1, W), activeThemeName);
   });
 
   function animate() {
