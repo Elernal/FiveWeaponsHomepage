@@ -376,28 +376,18 @@ function createSoundEngine() {
     return baseMusicVolume;
   }
 
-  /**
-   * 播放与斩屏剑路精确同步的程序化剑气音效。
-   * @param {'shatter' | 'diagonal' | 'cross' | 'thrust'} mode
-   * @param {{ allowUnlock?: boolean }} options
-   */
-  function playBladeSlash(mode = 'shatter', { allowUnlock = true } = {}) {
-    if (isMuted()) return false;
-    if (!allowUnlock && (!ctx || ctx.state !== 'running')) return false;
-
-    const audioCtx = ensureContext();
-    if (!audioCtx) return false;
-
+  function scheduleBladeSlash(audioCtx, mode, elapsedSec = 0) {
     const bus = allocateSlashBus(audioCtx);
     const now = audioCtx.currentTime;
+    const at = (sec) => now + Math.max(0, sec - elapsedSec);
 
     if (mode === 'shatter') {
       // 三连破阵碎徽斩：斜斩(340ms) -> 十字反斩(590ms) -> 聚势吸气 -> 中线突刺碎徽(840ms)
-      duckBackgroundMusic(760, 960, 0.3);
+      duckBackgroundMusic(Math.max(120, Math.round(760 - elapsedSec * 1000)), 960, 0.3);
 
       // 一斩：斜斩 · Fendente
       triggerNoiseSweep(audioCtx, bus, {
-        start: now + 0.18,
+        start: at(0.18),
         duration: 0.16,
         freqStart: 1500,
         freqPeak: 4200,
@@ -409,7 +399,7 @@ function createSoundEngine() {
         panEnd: -0.15
       });
       triggerNoiseSweep(audioCtx, bus, {
-        start: now + 0.31,
+        start: at(0.31),
         duration: 0.24,
         freqStart: 320,
         freqPeak: 2550,
@@ -421,14 +411,14 @@ function createSoundEngine() {
         panEnd: 0.6
       });
       triggerSubImpact(audioCtx, bus, {
-        start: now + 0.34,
+        start: at(0.34),
         freqStart: 118,
         freqEnd: 44,
         duration: 0.22,
         gain: 0.22
       });
       triggerSteelRing(audioCtx, bus, {
-        start: now + 0.34,
+        start: at(0.34),
         baseFreq: 739.99, // F#5
         duration: 0.85,
         gain: 0.15,
@@ -438,7 +428,7 @@ function createSoundEngine() {
 
       // 二斩：十字反斩 · Doppio Colpo
       triggerNoiseSweep(audioCtx, bus, {
-        start: now + 0.56,
+        start: at(0.56),
         duration: 0.25,
         freqStart: 520,
         freqPeak: 3300,
@@ -450,14 +440,14 @@ function createSoundEngine() {
         panEnd: -0.6
       });
       triggerSubImpact(audioCtx, bus, {
-        start: now + 0.59,
+        start: at(0.59),
         freqStart: 132,
         freqEnd: 42,
         duration: 0.24,
         gain: 0.26
       });
       triggerSteelRing(audioCtx, bus, {
-        start: now + 0.59,
+        start: at(0.59),
         baseFreq: 880.0, // A5
         duration: 0.95,
         gain: 0.17,
@@ -465,7 +455,7 @@ function createSoundEngine() {
         brightness: 1.15
       });
       triggerSteelRing(audioCtx, bus, {
-        start: now + 0.6,
+        start: at(0.6),
         baseFreq: 1318.51, // E6 交叉铁鸣
         duration: 0.72,
         gain: 0.095,
@@ -475,7 +465,7 @@ function createSoundEngine() {
 
       // 终结三斩：聚势吸气 -> 中线突刺贯穿 -> 正式徽标震碎飞散
       triggerNoiseSweep(audioCtx, bus, {
-        start: now + 0.66,
+        start: at(0.66),
         duration: 0.18,
         freqStart: 420,
         freqPeak: 1750,
@@ -487,7 +477,7 @@ function createSoundEngine() {
         panEnd: 0
       });
       triggerNoiseSweep(audioCtx, bus, {
-        start: now + 0.83,
+        start: at(0.83),
         duration: 0.32,
         freqStart: 1300,
         freqPeak: 5800,
@@ -499,14 +489,14 @@ function createSoundEngine() {
         panEnd: 0
       });
       triggerSubImpact(audioCtx, bus, {
-        start: now + 0.84,
+        start: at(0.84),
         freqStart: 168,
         freqEnd: 34,
         duration: 0.48,
         gain: 0.42
       });
       triggerSteelRing(audioCtx, bus, {
-        start: now + 0.84,
+        start: at(0.84),
         baseFreq: 1174.66, // D6 剑尖穿透清鸣
         duration: 1.65,
         gain: 0.18,
@@ -518,7 +508,7 @@ function createSoundEngine() {
       const shardNotes = [1760, 2093, 1567.98, 2349.32, 1396.91, 2637.02];
       const shardPans = [-0.72, 0.68, -0.45, 0.52, -0.25, 0.35];
       shardNotes.forEach((freq, idx) => {
-        const t = now + 0.855 + idx * 0.048;
+        const t = at(0.855 + idx * 0.048);
         const out = createPanner(audioCtx, shardPans[idx], bus);
         const osc = audioCtx.createOscillator();
         osc.type = idx % 2 === 0 ? 'triangle' : 'sine';
@@ -535,7 +525,7 @@ function createSoundEngine() {
         osc.start(t);
         osc.stop(t + 0.38);
       });
-      return true;
+      return;
     }
 
     duckBackgroundMusic(mode === 'cross' ? 380 : 280, 900, 0.34);
@@ -543,7 +533,7 @@ function createSoundEngine() {
     if (mode === 'cross') {
       // 十字连斩：330ms 第一刀（左上→右下）+ 500ms 第二刀反斩与中心交锋铁鸣
       triggerNoiseSweep(audioCtx, bus, {
-        start: now + 0.31,
+        start: at(0.31),
         duration: 0.24,
         freqStart: 420,
         freqPeak: 2450,
@@ -555,7 +545,7 @@ function createSoundEngine() {
         panEnd: 0.55
       });
       triggerSteelRing(audioCtx, bus, {
-        start: now + 0.35,
+        start: at(0.35),
         baseFreq: 659.25, // E5
         duration: 0.95,
         gain: 0.14,
@@ -565,7 +555,7 @@ function createSoundEngine() {
 
       // 第二刀反斩与中心交击
       triggerNoiseSweep(audioCtx, bus, {
-        start: now + 0.48,
+        start: at(0.48),
         duration: 0.32,
         freqStart: 560,
         freqPeak: 3500,
@@ -577,14 +567,14 @@ function createSoundEngine() {
         panEnd: -0.55
       });
       triggerSubImpact(audioCtx, bus, {
-        start: now + 0.51,
+        start: at(0.51),
         freqStart: 138,
         freqEnd: 40,
         duration: 0.38,
         gain: 0.34
       });
       triggerSteelRing(audioCtx, bus, {
-        start: now + 0.51,
+        start: at(0.51),
         baseFreq: 880.0, // A5
         duration: 1.5,
         gain: 0.19,
@@ -592,20 +582,20 @@ function createSoundEngine() {
         brightness: 1.2
       });
       triggerSteelRing(audioCtx, bus, {
-        start: now + 0.52,
+        start: at(0.52),
         baseFreq: 1318.51, // E6 高泛音交击火花
         duration: 0.95,
         gain: 0.095,
         pan: -0.15,
         brightness: 1.15
       });
-      return true;
+      return;
     }
 
     if (mode === 'thrust') {
       // 中线突刺：220ms 聚势反向吸气 -> 490ms 破空针刺贯穿 -> 迅捷剑尖清冽颤鸣
       triggerNoiseSweep(audioCtx, bus, {
-        start: now + 0.22,
+        start: at(0.22),
         duration: 0.26,
         freqStart: 360,
         freqPeak: 1450,
@@ -617,7 +607,7 @@ function createSoundEngine() {
         panEnd: 0
       });
       triggerNoiseSweep(audioCtx, bus, {
-        start: now + 0.48,
+        start: at(0.48),
         duration: 0.28,
         freqStart: 1200,
         freqPeak: 5400,
@@ -629,26 +619,26 @@ function createSoundEngine() {
         panEnd: 0
       });
       triggerSubImpact(audioCtx, bus, {
-        start: now + 0.5,
+        start: at(0.5),
         freqStart: 155,
         freqEnd: 44,
         duration: 0.32,
         gain: 0.3
       });
       triggerSteelRing(audioCtx, bus, {
-        start: now + 0.5,
+        start: at(0.5),
         baseFreq: 1174.66, // D6 细长剑条高鸣
         duration: 1.55,
         gain: 0.17,
         pan: 0,
         brightness: 1.25
       });
-      return true;
+      return;
     }
 
     // 默认 diagonal：经典斜斩 · Fendente（280ms 寒芒出鞘 -> 470ms 破空重斩 -> 510ms 寒钢余韵）
     triggerNoiseSweep(audioCtx, bus, {
-      start: now + 0.28,
+      start: at(0.28),
       duration: 0.18,
       freqStart: 1400,
       freqPeak: 4200,
@@ -660,7 +650,7 @@ function createSoundEngine() {
       panEnd: -0.1
     });
     triggerNoiseSweep(audioCtx, bus, {
-      start: now + 0.47,
+      start: at(0.47),
       duration: 0.34,
       freqStart: 280,
       freqPeak: 2700,
@@ -672,21 +662,58 @@ function createSoundEngine() {
       panEnd: 0.7
     });
     triggerSubImpact(audioCtx, bus, {
-      start: now + 0.51,
+      start: at(0.51),
       freqStart: 124,
       freqEnd: 38,
       duration: 0.36,
       gain: 0.32
     });
     triggerSteelRing(audioCtx, bus, {
-      start: now + 0.52,
+      start: at(0.52),
       baseFreq: 739.99, // F#5
       duration: 1.5,
       gain: 0.17,
       pan: 0.22,
       brightness: 1.05
     });
-    return true;
+  }
+
+  /**
+   * 播放与斩屏剑路精确同步的程序化剑气音效。
+   * - 电脑端首次自动开场（allowUnlock=false）也会主动尝试创建/唤醒 AudioContext：
+   *   若浏览器允许自动发声（running 或极速 resume 成功），立刻按补偿时差同步出声；
+   *   若浏览器严格禁音保持 suspended，则放弃排程，绝不积压到后续点击延迟误响。
+   * @param {'shatter' | 'diagonal' | 'cross' | 'thrust'} mode
+   * @param {{ allowUnlock?: boolean }} options
+   */
+  function playBladeSlash(mode = 'shatter', { allowUnlock = true } = {}) {
+    if (isMuted()) return false;
+
+    const audioCtx = ensureContext();
+    if (!audioCtx) return false;
+
+    if (audioCtx.state === 'running' || allowUnlock) {
+      scheduleBladeSlash(audioCtx, mode, 0);
+      return true;
+    }
+
+    const triggerAt = typeof performance !== 'undefined' ? performance.now() : Date.now();
+    let settled = false;
+    const expireTimer = setTimeout(() => { settled = true; }, 220);
+
+    if (typeof audioCtx.resume === 'function') {
+      audioCtx.resume().then(() => {
+        clearTimeout(expireTimer);
+        if (settled || isMuted() || audioCtx.state !== 'running') return;
+        settled = true;
+        const elapsedSec = ((typeof performance !== 'undefined' ? performance.now() : Date.now()) - triggerAt) / 1000;
+        scheduleBladeSlash(audioCtx, mode, elapsedSec);
+      }).catch(() => {
+        clearTimeout(expireTimer);
+        settled = true;
+      });
+    }
+    return false;
   }
 
   /**

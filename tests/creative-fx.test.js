@@ -167,3 +167,55 @@ test('Web Audio 声景引擎遵循静音状态并具备全页签调式映射与�
   expect(soundFx.setBaseMusicVolume(0.65)).toBe(0.65);
   expect(mockAudio.volume).toBe(0.65);
 });
+
+test('电脑端首次自动开场（allowUnlock=false）在浏览器允许自动播时主动唤醒并播放剑鸣', () => {
+  const startSpy = vi.fn();
+  const makeParam = () => ({
+    value: 0,
+    setValueAtTime: vi.fn(),
+    linearRampToValueAtTime: vi.fn(),
+    exponentialRampToValueAtTime: vi.fn(),
+    cancelScheduledValues: vi.fn()
+  });
+  const makeNode = () => ({
+    connect: vi.fn(),
+    disconnect: vi.fn(),
+    gain: makeParam(),
+    frequency: makeParam(),
+    Q: makeParam(),
+    pan: makeParam(),
+    threshold: makeParam(),
+    knee: makeParam(),
+    ratio: makeParam(),
+    attack: makeParam(),
+    release: makeParam(),
+    start: startSpy,
+    stop: vi.fn()
+  });
+  class MockAudioContext {
+    constructor() {
+      this.state = 'running';
+      this.currentTime = 0;
+      this.sampleRate = 44100;
+      this.destination = makeNode();
+    }
+    createGain() { return makeNode(); }
+    createBiquadFilter() { return makeNode(); }
+    createWaveShaper() { return makeNode(); }
+    createDynamicsCompressor() { return makeNode(); }
+    createConvolver() { return makeNode(); }
+    createStereoPanner() { return makeNode(); }
+    createOscillator() { return makeNode(); }
+    createBufferSource() { return makeNode(); }
+    createBuffer(channels, length) {
+      return { getChannelData: () => new Float32Array(length) };
+    }
+    resume() { return Promise.resolve(); }
+  }
+
+  vi.stubGlobal('AudioContext', MockAudioContext);
+  soundFx.attachBackgroundAudio({ muted: false, volume: 1, paused: true });
+
+  expect(soundFx.playBladeSlash('shatter', { allowUnlock: false })).toBe(true);
+  expect(startSpy).toHaveBeenCalled();
+});
