@@ -125,13 +125,68 @@ export function initBackgroundMusic({ requireTrustedGesture = true, deferAutoPla
   }
 
   /**
-   * 供「轻触拔剑入阵」等显式用户手势直接同步起播，并重置播放器初次展示收起计时。
+   * 电脑端开场探测：尝试自动起播一次，快速判断当前浏览器是放行自动播放（playing/pending）
+   * 还是因 Autoplay Policy 拦截（blocked），以便被拦截时自动切到「点击屏幕 · 拔剑入阵」。
+   */
+  function probeAutoPlay(timeoutMs = 240) {
+    if (userPaused || audio.muted) return Promise.resolve('blocked');
+    if (!audio.paused) return Promise.resolve('playing');
+
+    let result;
+    try {
+      playAttemptInFlight = true;
+      result = audio.play();
+    } catch {
+      playAttemptInFlight = false;
+      updatePlayback();
+      return Promise.resolve('blocked');
+    }
+
+    if (!result || typeof result.then !== 'function') {
+      playAttemptInFlight = false;
+      updatePlayback();
+      return Promise.resolve(audio.paused ? 'blocked' : 'playing');
+    }
+
+    return new Promise((resolve) => {
+      let settled = false;
+      const done = (status) => {
+        if (settled) return;
+        settled = true;
+        clearTimeout(timer);
+        resolve(status);
+      };
+
+      const timer = setTimeout(() => {
+        done(audio.paused ? 'pending' : 'playing');
+      }, timeoutMs);
+
+      result.then(() => {
+        playAttemptInFlight = false;
+        detachGestureUnlock();
+        updatePlayback();
+        done('playing');
+      }, () => {
+        playAttemptInFlight = false;
+        updatePlayback();
+        if (!userPaused) attachGestureUnlock();
+        done('blocked');
+      });
+    });
+  }
+
+  /**
+   * 供「轻触/点击拔剑入阵」等显式用户手势直接同步起播，并重置播放器初次展示收起计时。
    */
   function playFromGesture() {
     userPaused = false;
     if (audio.muted) audio.muted = false;
     playerExpansion.peek();
     play({ ensureLoaded: true, force: true });
+  }
+
+  function startInitialPeek() {
+    playerExpansion.peek();
   }
 
   /**
@@ -231,7 +286,7 @@ export function initBackgroundMusic({ requireTrustedGesture = true, deferAutoPla
   updateMute();
   updateProgress();
 
-  return { playFromGesture };
+  return { playFromGesture, probeAutoPlay, startInitialPeek };
 }
 
 // 平时只露出菱形播放键；鼠标悬停、键盘聚焦或手机点按时展开完整面板。

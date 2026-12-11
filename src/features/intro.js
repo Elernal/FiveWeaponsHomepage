@@ -189,12 +189,12 @@ let introRAF = null;
 let cleanupEntryGate = null;
 
 /**
- * 判断是否需要启用「轻触拔剑入阵」门扉：
- * - 仅手机端（含手机微信、iOS Safari、安卓各浏览器及鸿蒙手机）启用，彻底解决移动端禁音策略
- * - 电脑端（含 PC / Mac 浏览器与桌面端微信）不加门扉，保持直接进站
- * - 桌面端本地调试仍可通过 ?gate=1 / ?wechat=1 预览，?gate=0 强制关闭
+ * 判定当前环境是否属于手机端强制门扉，或通过 URL 调试参数显式覆盖：
+ * - 返回 'gate'：强制走入阵门扉（手机端或 ?gate=1 / ?wechat=1）
+ * - 返回 'auto'：强制跳过门扉（?gate=0 / ?wechat=0 / ?entry=auto）
+ * - 返回 'probe'：电脑端自动探测浏览器是否允许无交互自动播放，允许则直接进站，被拦则弹出门扉
  */
-export function shouldUseEntryGate({
+export function resolveEntryMode({
   userAgent = typeof navigator !== 'undefined' ? navigator.userAgent : '',
   search = typeof location !== 'undefined' ? location.search : '',
   maxTouchPoints = typeof navigator !== 'undefined' ? navigator.maxTouchPoints : 0,
@@ -202,20 +202,25 @@ export function shouldUseEntryGate({
 } = {}) {
   const params = new URLSearchParams(search);
   if (params.get('gate') === '0' || params.get('wechat') === '0' || params.get('entry') === 'auto') {
-    return false;
+    return 'auto';
   }
   if (params.get('gate') === '1' || params.get('wechat') === '1' || params.get('entry') === 'gate') {
-    return true;
+    return 'gate';
   }
-  if (/Android|iPhone|iPod|Mobile|HarmonyOS/i.test(userAgent)) return true;
-  return maxTouchPoints > 0 && viewportWidth <= 768;
+  if (/Android|iPhone|iPod|Mobile|HarmonyOS/i.test(userAgent)) return 'gate';
+  if (maxTouchPoints > 0 && viewportWidth <= 768) return 'gate';
+  return 'probe';
+}
+
+export function shouldUseEntryGate(options = {}) {
+  return resolveEntryMode(options) === 'gate';
 }
 
 /**
- * 手机端入阵等待态：展示居中正式 Logo 与「轻触屏幕 · 拔剑入阵」提示，
- * 首次轻触屏幕后在同一个用户手势栈内同步解锁背景音乐并播放三连破阵碎徽斩。
+ * 入阵等待态：展示居中正式 Logo 与「轻触/点击屏幕 · 拔剑入阵」提示，
+ * 首次交互后在同一个用户手势栈内同步解锁背景音乐并播放三连破阵碎徽斩。
  */
-export function initIntroGate({ onEnter } = {}) {
+export function initIntroGate({ onEnter, isTouchDevice = false } = {}) {
   if (cleanupEntryGate) cleanupEntryGate();
 
   const curtain = document.getElementById('intro-curtain');
@@ -226,11 +231,22 @@ export function initIntroGate({ onEnter } = {}) {
   introTimers = [];
   if (introRAF) cancelAnimationFrame(introRAF);
 
+  if (prompt) {
+    const cnEl = prompt.querySelector('.intro-entry-cn');
+    const subEl = prompt.querySelector('.intro-entry-sub');
+    if (cnEl) cnEl.textContent = isTouchDevice ? '轻触屏幕 · 拔剑入阵' : '点击屏幕 · 拔剑入阵';
+    if (subEl) {
+      subEl.textContent = isTouchDevice
+        ? 'TAP TO DRAW BLADE · 开启背景配乐'
+        : 'CLICK TO DRAW BLADE · 开启背景配乐';
+    }
+  }
+
   curtain.className = 'mode-shatter await-entry';
   curtain.dataset.slashMode = 'await-entry';
   curtain.setAttribute('role', 'button');
   curtain.setAttribute('tabindex', '0');
-  curtain.setAttribute('aria-label', '轻触屏幕，拔剑入阵并开启背景音乐');
+  curtain.setAttribute('aria-label', isTouchDevice ? '轻触屏幕，拔剑入阵并开启背景音乐' : '点击屏幕，拔剑入阵并开启背景音乐');
   if (prompt) prompt.setAttribute('aria-hidden', 'false');
 
   let entered = false;

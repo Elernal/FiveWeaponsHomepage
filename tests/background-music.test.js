@@ -1,7 +1,7 @@
 import { readFileSync } from 'node:fs';
 import { afterEach, expect, test, vi } from 'vitest';
 import { initBackgroundMusic } from '../src/features/background-music.js';
-import { initIntroGate, shouldUseEntryGate } from '../src/features/intro.js';
+import { initIntroGate, resolveEntryMode, shouldUseEntryGate } from '../src/features/intro.js';
 
 function mountMusicDom() {
   const template = readFileSync('index.html', 'utf8');
@@ -255,4 +255,36 @@ test('仅手机端（及 ?gate=1/?wechat=1 调试参数）启用入阵门扉，�
   vi.advanceTimersByTime(2100);
   expect(curtain.classList.contains('done')).toBe(true);
   vi.unstubAllGlobals();
+});
+
+test('电脑端 probeAutoPlay 探测被拦截时返回 blocked 并切换桌面端「点击屏幕 · 拔剑入阵」文案', async () => {
+  expect(resolveEntryMode({
+    userAgent: 'Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/605.1.15 Safari/605.1.15',
+    search: '',
+    maxTouchPoints: 0,
+    viewportWidth: 1440
+  })).toBe('probe');
+
+  const { audio, setPaused } = mountMusicDom();
+  vi.spyOn(audio, 'load').mockImplementation(() => {});
+  const playMock = vi.spyOn(audio, 'play')
+    .mockImplementationOnce(() => Promise.reject(new Error('NotAllowedError')))
+    .mockImplementationOnce(() => {
+      setPaused(false);
+      audio.dispatchEvent(new Event('play'));
+      return Promise.resolve();
+    });
+
+  const music = initBackgroundMusic({ deferAutoPlay: true });
+  const status = await music.probeAutoPlay();
+  expect(status).toBe('blocked');
+
+  initIntroGate({ isTouchDevice: false, onEnter: () => music.playFromGesture() });
+  const promptCn = document.querySelector('#intro-entry-prompt .intro-entry-cn');
+  expect(promptCn.textContent).toBe('点击屏幕 · 拔剑入阵');
+
+  // 放行场景下 probeAutoPlay 应直接返回 playing
+  const allowedStatus = await music.probeAutoPlay();
+  expect(allowedStatus).toBe('playing');
+  expect(playMock).toHaveBeenCalledTimes(2);
 });
